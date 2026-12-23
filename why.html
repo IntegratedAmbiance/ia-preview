@@ -121,6 +121,49 @@ footer{padding:38px 0;color:var(--muted);font-size:.9rem;text-align:center;backg
 .footer-logo svg{display:block;height:56px;width:auto}
 footer a{color:var(--gold2);text-decoration:none;font-weight:700}
 @media(max-width:560px){.band{padding:76px 0}.hero{padding:44px 0 80px}.btn{width:min(320px,88vw)}th,td{padding:14px 16px}}
+
+/* ===== SYNDIGO visual stats ===== */
+.syn{padding:110px 0;background:radial-gradient(1000px 520px at 50% 0%,rgba(212,175,55,.16),transparent 65%),var(--ink2,#161a23)}
+.syn h2{font-size:clamp(2.4rem,6vw,5rem);font-weight:900;margin:12px 0 14px}
+.syn h2 em{color:var(--gold);font-style:normal}
+.syn .sub{color:var(--muted);max-width:40rem;font-size:1.1rem}
+.syn-grid{display:grid;gap:26px;margin-top:52px}
+@media(min-width:900px){.syn-grid{grid-template-columns:repeat(3,1fr)}}
+.syn-card{background:var(--ink,#14181F);border:1px solid #2a3040;border-top:4px solid var(--red,#B3232A);border-radius:20px;padding:32px}
+.syn-card.gold{border-top-color:var(--gold)}
+.syn-ico{width:44px;height:44px;color:var(--gold2,#f0d27a);margin-bottom:14px}
+.syn-card.red-ico .syn-ico{color:#ff6b5e}
+.syn-num{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(3.4rem,7vw,5.2rem);line-height:.95}
+.syn-num span{color:#ff6b5e}.syn-num.gold span{color:var(--gold)}
+.syn-lbl{font-weight:800;font-size:1.15rem;line-height:1.3;margin-top:12px;max-width:20ch}
+.syn-bar{height:14px;background:#262d3f;border-radius:7px;overflow:hidden;margin-top:20px}
+.syn-fill{height:100%;width:0;border-radius:7px;transition:width 1.2s cubic-bezier(.2,.8,.2,1) .2s}
+.reveal.in .syn-fill{width:var(--w)}
+.syn-fill.red{background:linear-gradient(90deg,#8c1a20,#d43a30)}
+.syn-fill.gold{background:linear-gradient(90deg,#b8912a,var(--gold2,#f0d27a))}
+.syn-fill.dim{background:#5a6478}
+.syn-rows{display:grid;gap:14px;margin-top:6px}
+.syn-row{display:grid;grid-template-columns:92px 1fr 46px;align-items:center;gap:12px;font-weight:800;font-size:.95rem}
+.syn-row .syn-bar{margin-top:0}
+.syn-row b{font-family:Fraunces,Georgia,serif;font-size:1.3rem;text-align:right}
+.syn-src{margin-top:26px;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:rgba(247,243,234,.45);font-weight:700}
+.syn .close{margin-top:48px;font-family:Fraunces,Georgia,serif;font-size:clamp(1.6rem,3.6vw,2.5rem);font-weight:700;max-width:30ch}
+.syn .close em{color:var(--gold);font-style:italic}
+@media(prefers-reduced-motion:reduce){.syn-fill{width:var(--w)}}
+
+.syn{padding:0;background:none}
+.syn-strip{margin-top:56px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:38px}
+.syn-strip h3{font-family:Fraunces,Georgia,serif;font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:26px}
+.syn-strip h3 em{color:#ff6b5e;font-style:normal}
+.syn-quad{display:grid;gap:30px}
+@media(min-width:980px){.syn-quad{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:620px) and (max-width:979px){.syn-quad{grid-template-columns:repeat(2,1fr)}}
+.syn-quad .syn-num{font-size:clamp(2.8rem,5vw,4rem)}
+.syn-quad .syn-lbl{font-size:1rem;min-height:3.9em}
+.syn-proof{margin-top:26px;background:var(--ink2);border:1px solid var(--line);border-radius:22px;padding:38px;display:grid;gap:36px}
+@media(min-width:980px){.syn-proof{grid-template-columns:1.4fr 1fr;align-items:center}}
+.syn-proof h3{font-family:Fraunces,Georgia,serif;font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:20px}
+.syn-proof h3 em{color:var(--gold);font-style:normal}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
 </style>
 </head>
@@ -254,16 +297,27 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:700}
   <div class="trap-grid">
    <article class="pain reveal">
     <h3>Six logins, six formats</h3>
-    <p>Passwords nobody remembers. A photo that's the wrong size for the screen, the wrong shape for the clip, the wrong words for the text. <b>Every channel wants the same news dressed six different ways</b> — on six different schedules.</p>
+    <p>Wrong size for the screen, wrong shape for the clip, wrong words for the text. <b>Same news, dressed six ways.</b></p>
    </article>
    <article class="pain reveal">
     <h3>Stale is worse than silent</h3>
-    <p>One channel gets updated, five don't. Last month's slide still glowing on the wall. The special that ended Tuesday still on the website. <b>Customers don't blame the channel — they blame the venue</b> for looking like nobody's minding the store. In local surveys, 62% avoid businesses with incorrect info, and 47% move on to a nearby option when the hours are wrong.</p>
+    <p>One channel gets updated, five don't. Last month's slide still glowing. <b>Customers blame the venue</b> — not the channel.</p>
    </article>
    <article class="pain reveal">
     <h3>Contradictions cost trust</h3>
-    <p>Sold out on the screen, still advertised on Facebook. Doors at five on the website, six in the text. <b>Every mismatch is a small broken promise</b> — and the fix is always another round of logins nobody has time for.</p>
+    <p>Sold out on screen, still on Facebook. Doors at five here, six there. <b>Every mismatch is a broken promise.</b></p>
    </article>
+  </div>
+
+  <div class="syn-strip reveal">
+   <h3>Wrong or missing info? <em>People leave.</em></h3>
+   <div class="syn-quad">
+    <div><div class="syn-num">83<span>%</span></div><p class="syn-lbl">walk away when information is missing</p><div class="syn-bar"><div class="syn-fill red" style="--w:83%"></div></div></div>
+    <div><div class="syn-num">80<span>%</span></div><p class="syn-lbl">think less of a business that looks wrong online</p><div class="syn-bar"><div class="syn-fill red" style="--w:80%"></div></div></div>
+    <div><div class="syn-num">62<span>%</span></div><p class="syn-lbl">avoid places with incorrect info</p><div class="syn-bar"><div class="syn-fill red" style="--w:62%"></div></div></div>
+    <div><div class="syn-num">47<span>%</span></div><p class="syn-lbl">move on when the hours are wrong</p><div class="syn-bar"><div class="syn-fill red" style="--w:47%"></div></div></div>
+   </div>
+   <p class="syn-src">Sources: Syndigo / YouGov 2026 · local consumer surveys</p>
   </div>
   <p class="punch reveal">You can't afford one channel.<br>You also can't run six. <em>That gap is exactly where we live.</em></p>
  </div>
@@ -273,7 +327,7 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:700}
  <div class="inner">
   <p class="eyebrow reveal">The Ambiance Solution</p>
   <h2 class="reveal">Enter it once. <em>We carry it everywhere.</em></h2>
-  <p class="sub reveal">Integrated Ambiance is your partner in success. Built for busy owners and volunteers: we help grow your venue's business and take the complexity and ambiguity away — you give us the event, the special, the menu change once, in minutes a week, and we keep every surface current, consistent, and professional. The screens are an important part, but not the entire story. With simplicity.</p>
+  <p class="sub reveal">Your partner in success — built for busy owners and volunteers. Enter it once, minutes a week; we keep every surface current and consistent. Screens are part of the story, not all of it.</p>
   <div class="flow">
    <div class="enter reveal">
     <p class="k">You do this</p>
@@ -290,6 +344,24 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:700}
      <li><b>Text &amp; email</b>Straight to your regulars' phones</li>
      <li><b>Google Search &amp; Maps</b>Accurate profile, hours, and a crawlable events page AI summaries can read</li>
     </ul>
+   </div>
+  </div>
+
+  <div class="syn-proof reveal">
+   <div>
+    <h3>Proof beats <em>discounts.</em></h3>
+    <div class="syn-rows">
+     <div class="syn-row"><span>★ Reviews</span><div class="syn-bar"><div class="syn-fill gold" style="--w:100%"></div></div><b>53%</b></div>
+     <div class="syn-row"><span>Details</span><div class="syn-bar"><div class="syn-fill gold" style="--w:98%"></div></div><b>52%</b></div>
+     <div class="syn-row"><span>Discounts</span><div class="syn-bar"><div class="syn-fill dim" style="--w:92%"></div></div><b>49%</b></div>
+    </div>
+    <p class="syn-src">What shoppers rank top when choosing · Syndigo / YouGov 2026</p>
+   </div>
+   <div>
+    <div class="syn-num gold">+39<span>%</span></div>
+    <p class="syn-lbl">more orders when photos &amp; clips do the selling</p>
+    <div class="syn-bar"><div class="syn-fill gold" style="--w:39%"></div></div>
+    <p class="syn-src">Rich media vs plain listings · Syndigo benchmark</p>
    </div>
   </div>
   <div class="ans-grid">
@@ -315,7 +387,7 @@ footer a{color:var(--gold2);text-decoration:none;font-weight:700}
    </article>
    <article class="ans reveal">
     <h3>Proof you can count</h3>
-    <p>Plays and QR scans, reported plainly. We never promise audience numbers we can't measure — the proof is what actually ran and what people actually scanned.</p>
+    <p>Plays and QR scans, reported plainly — never audience numbers we can't measure.</p>
    </article>
   </div>
  </div>

@@ -230,6 +230,35 @@ h1{font-size:clamp(2.6rem,3.9vw,3.6rem);font-weight:900;margin:12px 0 10px;text-
 .cta h2{font-size:clamp(2.6rem,7vw,5.6rem);font-weight:900}
 .cta .lede{margin:20px auto 0}
 footer{padding:34px 0;color:var(--muted);font-size:.9rem;text-align:center;background:#090b0f}
+
+/* ===== SYNDIGO visual stats ===== */
+.syn{padding:110px 0;background:radial-gradient(1000px 520px at 50% 0%,rgba(212,175,55,.16),transparent 65%),var(--ink2,#161a23)}
+.syn h2{font-size:clamp(2.4rem,6vw,5rem);font-weight:900;margin:12px 0 14px}
+.syn h2 em{color:var(--gold);font-style:normal}
+.syn .sub{color:var(--muted);max-width:40rem;font-size:1.1rem}
+.syn-grid{display:grid;gap:26px;margin-top:52px}
+@media(min-width:900px){.syn-grid{grid-template-columns:repeat(3,1fr)}}
+.syn-card{background:var(--ink,#14181F);border:1px solid #2a3040;border-top:4px solid var(--red,#B3232A);border-radius:20px;padding:32px}
+.syn-card.gold{border-top-color:var(--gold)}
+.syn-ico{width:44px;height:44px;color:var(--gold2,#f0d27a);margin-bottom:14px}
+.syn-card.red-ico .syn-ico{color:#ff6b5e}
+.syn-num{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(3.4rem,7vw,5.2rem);line-height:.95}
+.syn-num span{color:#ff6b5e}.syn-num.gold span{color:var(--gold)}
+.syn-lbl{font-weight:800;font-size:1.15rem;line-height:1.3;margin-top:12px;max-width:20ch}
+.syn-bar{height:14px;background:#262d3f;border-radius:7px;overflow:hidden;margin-top:20px}
+.syn-fill{height:100%;width:0;border-radius:7px;transition:width 1.2s cubic-bezier(.2,.8,.2,1) .2s}
+.reveal.in .syn-fill{width:var(--w)}
+.syn-fill.red{background:linear-gradient(90deg,#8c1a20,#d43a30)}
+.syn-fill.gold{background:linear-gradient(90deg,#b8912a,var(--gold2,#f0d27a))}
+.syn-fill.dim{background:#5a6478}
+.syn-rows{display:grid;gap:14px;margin-top:6px}
+.syn-row{display:grid;grid-template-columns:92px 1fr 46px;align-items:center;gap:12px;font-weight:800;font-size:.95rem}
+.syn-row .syn-bar{margin-top:0}
+.syn-row b{font-family:Fraunces,Georgia,serif;font-size:1.3rem;text-align:right}
+.syn-src{margin-top:26px;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:rgba(247,243,234,.45);font-weight:700}
+.syn .close{margin-top:48px;font-family:Fraunces,Georgia,serif;font-size:clamp(1.6rem,3.6vw,2.5rem);font-weight:700;max-width:30ch}
+.syn .close em{color:var(--gold);font-style:italic}
+@media(prefers-reduced-motion:reduce){.syn-fill{width:var(--w)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}.card{transition:none}}
 </style>
 </head>
@@ -324,7 +353,7 @@ footer{padding:34px 0;color:var(--muted);font-size:.9rem;text-align:center;backg
  <div class="inner">
   <p class="eyebrow reveal">Why one channel isn't enough</p>
   <h2 class="reveal">One channel is a gamble. <em>You can't afford to be seen in only one place.</em></h2>
-  <p class="sub reveal">Your customers don't all live on Facebook anymore — and even the ones who do mostly never see your posts. Attention now goes to what's live in the room, what moves, and what lands directly on a phone.</p>
+  <p class="sub reveal">Your customers don't all live on Facebook — and most who do never see your posts.</p>
   <div class="exp-grid">
    <article class="exp reveal"><div class="num">1.25<span>%</span></div><h3>of followers see a Facebook post</h3><p>Organic reach has fallen from 16% in 2012. A page with 1,000 followers reaches about a dozen people per post — the rest never know Friday is happening.</p><p class="src">Source: SocialInsider, 872k posts</p></article>
    <article class="exp good reveal"><div class="num">51<span>%</span></div><h3>of texts get opened</h3><p>Direct messaging beats the feed and the inbox: texts open at roughly double email's rate, with an 18.9% click-through. That's a reminder people actually receive.</p><p class="src">Source: NP Digital, Mar 2025 · 2,731 campaigns</p></article>
@@ -335,11 +364,31 @@ footer{padding:34px 0;color:var(--muted);font-size:.9rem;text-align:center;backg
  </div>
 </section>
 
+
+<section class="syn" id="chosen">
+ <div class="inner">
+  <p class="eyebrow reveal">Found is only half the job</p>
+  <h2 class="reveal">Seen isn't <em>chosen.</em></h2>
+  <p class="sub reveal">People find you — then decide. Missing or wrong information sends them to the place down the road.</p>
+  <div class="syn-grid">
+   <article class="syn-card red-ico reveal"><svg class="syn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4h6v16h-6"/><path d="M3 12h11"/><path d="M10 7l5 5-5 5"/></svg><div class="syn-num">83<span>%</span></div><p class="syn-lbl">walk away when information is missing</p><div class="syn-bar"><div class="syn-fill red" style="--w:83%"></div></div></article>
+   <article class="syn-card red-ico reveal"><svg class="syn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><div class="syn-num">80<span>%</span></div><p class="syn-lbl">think less of a business that looks wrong online</p><div class="syn-bar"><div class="syn-fill red" style="--w:80%"></div></div></article>
+   <article class="syn-card gold reveal"><svg class="syn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9l-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/></svg><p class="syn-lbl" style="margin:0 0 16px">What actually wins the choice</p><div class="syn-rows">
+     <div class="syn-row"><span>★ Reviews</span><div class="syn-bar"><div class="syn-fill gold" style="--w:100%"></div></div><b>53%</b></div>
+     <div class="syn-row"><span>Details</span><div class="syn-bar"><div class="syn-fill gold" style="--w:98%"></div></div><b>52%</b></div>
+     <div class="syn-row"><span>Discounts</span><div class="syn-bar"><div class="syn-fill dim" style="--w:92%"></div></div><b>49%</b></div>
+    </div><p class="syn-lbl" style="font-size:1rem;color:var(--muted)">Proof beats price cuts.</p></article>
+  </div>
+  <p class="syn-src reveal">Source: Syndigo / YouGov, State of Product Experience 2026 · 8,736 shoppers</p>
+  <p class="close reveal">We don't just get you seen. <em>We get you chosen.</em></p>
+ </div>
+</section>
+
 <section class="partner" id="partner">
  <div class="inner">
   <p class="eyebrow reveal">More than screens</p>
   <h2 class="reveal">Your partner in success. <em>Not just your sign company.</em></h2>
-  <p class="sub reveal">Screens matter — they're where the room decides. But they're not the entire story. We help grow your venue's business across every channel your customers actually use, and we take the complexity and the ambiguity away: what to say, where to say it, and who it's worth saying it to.</p>
+  <p class="sub reveal">Screens are where the room decides — but not the entire story. We grow your business across every channel, and take the complexity and ambiguity away.</p>
   <div class="exp-grid">
    <article class="exp good reveal"><h3>Local first</h3><p>Your customers live within a drive, not across the internet. We target only the people who can actually walk in — by radius and drive-time around your door — so no ad spend or effort is wasted on people who were never going to be your customers.</p></article>
    <article class="exp good reveal"><h3>Know your crowd</h3><p>Every venue gets a demographics review based on its location: who lives nearby, their ages, families, incomes, and commutes. From that we guide the messages and delivery methods most likely to work for <em>your</em> crowd — not a generic playbook.</p></article>
