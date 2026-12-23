@@ -414,7 +414,7 @@ document.querySelectorAll('.stat .num').forEach(el=>sio.observe(el));
  const forced=new URLSearchParams(location.search).get('stat');
  function sShow(i){si=i;sc.forEach((c,j)=>c.classList.toggle('on',j===i))}
  if(forced!==null){sShow(Math.min(Math.max(+forced||0,0),sc.length-1))}
- else if(!reduced){setInterval(()=>sShow((si+1)%sc.length),3800)}
+ else if(!reduced){setInterval(()=>sShow((si+1)%sc.length),6500)}
 })();
 
 // string lights + particles
