@@ -117,6 +117,30 @@ h1{font-size:clamp(2.6rem,3.9vw,3.6rem);font-weight:900;margin:12px 0 10px;text-
 .dots{display:flex;gap:8px;justify-content:center;margin-top:16px}
 .dots button{width:11px;height:11px;border-radius:50%;border:0;background:#3a4152;cursor:pointer}
 .dots button.on{background:var(--gold)}
+
+/* ===== STAT STORY screen (One entry chapter) ===== */
+.screen .card{width:auto;max-width:100%}
+.s-card{background:radial-gradient(600px 300px at 80% 0%,rgba(212,175,55,.22),transparent 60%),linear-gradient(150deg,#171c26,#0d1017 70%);color:var(--cream);padding:6% 7%}
+.s-card .k{color:var(--gold2)}
+.s-num{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(2.6rem,5.5vw,4.3rem);line-height:.95;color:#fff;margin:4px 0}
+.s-num.red{color:#ff6b5e}.s-num.gold{color:var(--gold2)}
+.s-lbl{font-size:clamp(1rem,2vw,1.35rem);font-weight:800;line-height:1.25;max-width:22ch}
+.s-src{font-size:.72rem;opacity:.65;margin-top:10px;letter-spacing:.04em}
+.s-dots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;margin:12px 0 10px;width:100%}
+.s-dots i{aspect-ratio:1;border-radius:50%;background:#39415a}
+.s-dots i.lit{background:var(--gold2);box-shadow:0 0 10px rgba(212,175,55,.9)}
+.s-bars{margin-top:10px;display:grid;gap:8px;width:100%}
+.s-bar{display:grid;grid-template-columns:64px 1fr 52px;align-items:center;gap:12px;font-weight:900}
+.s-track{height:18px;background:#262d3f;border-radius:6px;overflow:hidden}
+.s-fill{height:100%;width:0;border-radius:6px;transition:width 1.1s cubic-bezier(.2,.8,.2,1) .25s}
+.card.on .s-fill{width:var(--w)}
+.s-fill.gold{background:linear-gradient(90deg,#b8912a,var(--gold2))}
+.s-fill.dim{background:#5a6478}.s-fill.red{background:linear-gradient(90deg,#8c1a20,#d43a30)}
+.s-payoff h3{font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.08;margin:8px 0 0;color:#fff}
+.s-payoff h3 em{color:var(--gold2);font-style:normal}
+.s-icons{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.s-icons span{border:1.5px solid rgba(212,175,55,.65);color:var(--gold2);font-weight:900;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
+@media(max-width:768px){.s-num{font-size:3.2rem}.s-lbl{font-size:1.05rem}.s-dots{gap:4px}.s-bar{grid-template-columns:52px 1fr 46px}}
 /* ===== STATS band ===== */
 .stats{background:linear-gradient(90deg,#8a6d1c,var(--gold) 45%,#8a6d1c);color:#1a1405;padding:56px 0}
 .stats-grid{display:grid;gap:34px;text-align:center}
@@ -268,11 +292,13 @@ footer{padding:34px 0;color:var(--muted);font-size:.9rem;text-align:center;backg
   <h2 class="reveal">One entry. Every surface.</h2>
   <div class="ch-grid">
    <div class="sticky">
-    <div class="tv"><div class="screen" id="chScreen">
-      <section class="card c-event on" data-ch="0"><p class="k">Events</p><h3>New Year's Eve Party</h3><p>Live band · Doors 6 PM · Tickets at the bar</p></section>
-      <section class="card c-menu" data-ch="1"><p class="k">Menu Board</p><h3>Burger &amp; Brew</h3><p class="big-price">$15</p><p>Every Wednesday</p></section>
-      <section class="card c-sponsor" data-ch="2"><p class="k">Sponsor</p><h3>Rosie's Café</h3><p>Breakfast all day on Broadway</p></section>
-      <section class="card c-menu" data-ch="3"><p class="k">Tonight's Special</p><h3>Prime Rib Dinner</h3><p class="big-price">$24</p><div class="stamp" id="stamp"><span>SOLD OUT</span></div></section>
+    <div class="tv"><div class="screen" id="chScreen" aria-label="Why one channel is not enough, in numbers">
+      <section class="card s-card on"><p class="k">The Facebook problem</p><p class="s-num red">1.25%</p><p class="s-lbl">of followers see a Facebook post</p><p class="s-src">Down from 16% in 2012 · SocialInsider, 872k posts</p></section>
+      <section class="card s-card"><p class="k">What that looks like</p><div class="s-dots" id="statDots" aria-hidden="true"></div><p class="s-lbl">1,000 followers. About a dozen see it.</p></section>
+      <section class="card s-card"><p class="k">Direct wins</p><p class="s-num gold">51%</p><p class="s-lbl">of texts get opened</p><div class="s-bars"><div class="s-bar"><span>Text</span><div class="s-track"><div class="s-fill gold" style="--w:100%"></div></div><span>51%</span></div><div class="s-bar"><span>Email</span><div class="s-track"><div class="s-fill dim" style="--w:47%"></div></div><span>24%</span></div></div><p class="s-src">NP Digital, Mar 2025 · 2,731 campaigns</p></section>
+      <section class="card s-card"><p class="k">Motion earns the look</p><p class="s-num gold">+33%</p><p class="s-lbl">more recall for motion</p><div class="s-bars"><div class="s-bar"><span>Recall</span><div class="s-track"><div class="s-fill gold" style="--w:66%"></div></div><span>+33%</span></div><div class="s-bar"><span>Aware</span><div class="s-track"><div class="s-fill red" style="--w:100%"></div></div><span>+50%</span></div></div><p class="s-src">Brand awareness vs static · Vistar / JCDecaux / Omnicom</p></section>
+      <section class="card s-card"><p class="k">In the room</p><p class="s-num gold">+8.1%</p><p class="s-lbl">more likely to buy what's on the in-room screen</p><p class="s-src">Journal of Marketing · 237 campaigns, 30M shoppers</p></section>
+      <section class="card s-card s-payoff"><p class="k">The Ambiance Solution</p><h3>One entry.<br><em>Every surface.</em></h3><div class="s-icons"><span>Screens</span><span>Website</span><span>Clips</span><span>Text</span></div></section>
     </div><div class="ticker"><div>Integrated Ambiance — enter once, appears everywhere &nbsp;•&nbsp;</div></div></div>
    </div>
    <div>
@@ -380,12 +406,15 @@ function animateCount(el){const target=+el.dataset.count,suffix=el.dataset.suffi
   if(p<1)requestAnimationFrame(tick)})(t0)}
 const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){animateCount(e.target);sio.unobserve(e.target)}}),{threshold:.5});
 document.querySelectorAll('.stat .num').forEach(el=>sio.observe(el));
-// chapters drive sticky TV + Sold Out stamp
-const chCards=[...document.querySelectorAll('#chScreen .card')];const stamp=document.getElementById('stamp');
-const cio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const n=+e.target.dataset.ch;
- chCards.forEach(c=>c.classList.toggle('on',+c.dataset.ch===n));
- if(n===3){stamp.classList.remove('go');void stamp.offsetWidth;stamp.classList.add('go')}}})},{threshold:.55});
-document.querySelectorAll('.chapter').forEach(c=>cio.observe(c));
+// stat-story screen: dot grid + auto-rotation (reduced-motion: static first; ?stat=N forces a slide)
+(function(){const d=document.getElementById('statDots');
+ for(let i=0;i<100;i++){const el=document.createElement('i');if(i===23||i===67)el.className='lit';d.appendChild(el)}
+ const sc=[...document.querySelectorAll('#chScreen .card')];let si=0;
+ const forced=new URLSearchParams(location.search).get('stat');
+ function sShow(i){si=i;sc.forEach((c,j)=>c.classList.toggle('on',j===i))}
+ if(forced!==null){sShow(Math.min(Math.max(+forced||0,0),sc.length-1))}
+ else if(!reduced){setInterval(()=>sShow((si+1)%sc.length),3800)}
+})();
 
 // string lights + particles
 (function(){const sl=document.getElementById('stringlights');
