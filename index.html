@@ -148,6 +148,23 @@ h1{font-size:clamp(2.6rem,3.9vw,3.6rem);font-weight:900;margin:12px 0 10px;text-
 .stamp span{border:5px solid var(--red);color:#ff6b5e;font-weight:900;font-size:clamp(1.9rem,5vw,3.2rem);letter-spacing:.12em;padding:6px 24px;border-radius:10px;transform:rotate(-12deg) scale(2.4);opacity:0;background:rgba(0,0,0,.25)}
 .stamp.go span{animation:stamp .45s cubic-bezier(.2,2.2,.4,1) forwards}
 @keyframes stamp{to{transform:rotate(-12deg) scale(1);opacity:1}}
+
+/* ===== EXPOSURE / one channel ===== */
+.exposure{padding:120px 0;background:radial-gradient(1000px 520px at 50% 0%,rgba(179,35,42,.22),transparent 65%),var(--ink)}
+.exposure h2{font-size:clamp(2.4rem,6vw,5rem);font-weight:900;margin:12px 0 16px;max-width:18ch}
+.exposure h2 em{color:var(--gold);font-style:normal}
+.exposure .sub{color:var(--muted);max-width:44rem;font-size:1.12rem}
+.exp-grid{display:grid;gap:26px;margin-top:56px}
+@media(min-width:900px){.exp-grid{grid-template-columns:repeat(3,1fr)}}
+.exp{background:var(--ink2);border:1px solid #2a3040;border-top:4px solid var(--red);border-radius:20px;padding:34px}
+.exp.good{border-top-color:var(--gold)}
+.exp .num{font-family:Fraunces,serif;font-weight:900;font-size:clamp(3rem,6vw,4.6rem);line-height:1;color:var(--cream)}
+.exp .num span{color:var(--gold)}
+.exp h3{font-size:1.25rem;margin:14px 0 8px}
+.exp p{color:var(--muted)}
+.exp .src{margin-top:18px;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:rgba(247,243,234,.45);font-weight:700}
+.exposure .close{margin-top:52px;font-family:Fraunces,serif;font-size:clamp(1.5rem,3.4vw,2.3rem);font-weight:700;max-width:34ch}
+.exposure .close em{color:var(--gold);font-style:italic}
 /* ===== CASE STUDIES ===== */
 .cases{padding:120px 0}
 .cases h2{font-size:clamp(2.4rem,6vw,5rem);font-weight:900;margin:12px 0 16px}
@@ -259,12 +276,27 @@ footer{padding:34px 0;color:var(--muted);font-size:.9rem;text-align:center;backg
     </div><div class="ticker"><div>Integrated Ambiance — enter once, appears everywhere &nbsp;•&nbsp;</div></div></div>
    </div>
    <div>
-    <section class="chapter reveal" data-ch="0"><p class="eyebrow">Events</p><h3>Every event, on every screen</h3><p>Your calendar drives the screens. Add the event once and the TVs, website, and social all agree — no thumb drives, no stale slides.</p></section>
+    <section class="chapter reveal" data-ch="0"><p class="eyebrow">Events</p><h3>Every event, on every screen</h3><p>Post it only on Facebook and most of your followers never see it — organic reach is about 1.25% today, so 1,000 followers means roughly a dozen people. Integrated Ambiance puts the event where people actually are: live on the screens in the room, on your website, as short social clips, and straight to phones by text and email. Enter it once — no thumb drives, no stale slides, no hoping the feed shows it.</p></section>
     <section class="chapter reveal" data-ch="1"><p class="eyebrow">Menus</p><h3>Menus that keep up with the kitchen</h3><p>Specials, prices, and dayparts update from one place. Lunch board at noon, dinner board at five — automatically.</p></section>
     <section class="chapter reveal" data-ch="2"><p class="eyebrow">Sponsors</p><h3>Sponsors who look professional</h3><p>One message, sponsor brand first, designed — never crowded. Local businesses fund your screens and look good doing it.</p></section>
     <section class="chapter reveal" data-ch="3"><p class="eyebrow">Sold Out</p><h3>Sold out? One tap.</h3><p>The kitchen flips it, the stamp lands on the slide, and nobody orders the prime rib you ran out of an hour ago.</p></section>
    </div>
   </div>
+ </div>
+</section>
+
+
+<section class="exposure" id="exposure">
+ <div class="inner">
+  <p class="eyebrow reveal">Why one channel isn't enough</p>
+  <h2 class="reveal">One channel is a gamble. <em>You can't afford to be seen in only one place.</em></h2>
+  <p class="sub reveal">Your customers don't all live on Facebook anymore — and even the ones who do mostly never see your posts. Attention now goes to what's live in the room, what moves, and what lands directly on a phone.</p>
+  <div class="exp-grid">
+   <article class="exp reveal"><div class="num">1.25<span>%</span></div><h3>of followers see a Facebook post</h3><p>Organic reach has fallen from 16% in 2012. A page with 1,000 followers reaches about a dozen people per post — the rest never know Friday is happening.</p><p class="src">Source: SocialInsider, 872k posts</p></article>
+   <article class="exp good reveal"><div class="num">51<span>%</span></div><h3>of texts get opened</h3><p>Direct messaging beats the feed and the inbox: texts open at roughly double email's rate, with an 18.9% click-through. That's a reminder people actually receive.</p><p class="src">Source: NP Digital, Mar 2025 · 2,731 campaigns</p></article>
+   <article class="exp good reveal"><div class="num">+33<span>%</span></div><h3>more recall for motion</h3><p>Moving content earns a third more ad recall and 50% more brand awareness than static. A live screen in the room doesn't just inform — it sticks.</p><p class="src">Source: Vistar / JCDecaux / Omnicom</p></article>
+  </div>
+  <p class="close reveal">Screens in the room. Website. Social clips. Direct text &amp; email. <em>One entry, minutes a week — everywhere your customers actually look.</em></p>
  </div>
 </section>
 
