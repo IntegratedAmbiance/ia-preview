@@ -1,0 +1,346 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capabilities — Integrated Ambiance</title><link rel="icon" href="assets/ia-mark.svg">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#14181F;color:#F7F3EA;font-family:Inter,sans-serif}
+.wrap{max-width:1280px;margin:auto;padding:52px 24px 72px}
+.eyebrow{color:#D4AF37;font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem}
+h1{font-family:Fraunces,serif;font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.02;margin:.15em 0}h1 em{color:#D4AF37}
+.lede{font-size:1.2rem;color:#d8d2c4;max-width:820px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:34px 0}
+.stat{background:#1d232e;border:1px solid #333c4a;border-top:5px solid #D4AF37;border-radius:16px;padding:22px}
+.stat b{font-family:Fraunces,serif;font-size:2.6rem;display:block}.stat span{color:#d8d2c4;font-weight:600}
+.toolbar{position:sticky;top:0;z-index:5;background:rgba(20,24,31,.96);padding:14px 0;border-bottom:1px solid #333c4a}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.filter,.allbtn{background:#1d232e;color:#F7F3EA;border:1px solid #333c4a;border-radius:999px;padding:9px 14px;font:800 .92rem Inter;cursor:pointer}
+.filter.on,.allbtn.on{border-color:#D4AF37;color:#D4AF37}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+input[type=search]{flex:1;min-width:210px;background:#1d232e;border:1px solid #333c4a;border-radius:999px;color:#F7F3EA;padding:11px 16px;font:600 1rem Inter}
+.catnav{display:flex;gap:8px;overflow-x:auto;padding:12px 0 2px;scrollbar-width:none}
+.catnav a{white-space:nowrap;color:#F7F3EA;text-decoration:none;font-weight:800;border-bottom:3px solid var(--cc);padding:4px 2px}
+.cat{margin-top:54px}
+.cat header{display:flex;align-items:center;gap:18px;border-left:8px solid var(--cc);padding-left:18px}
+.cat-icon{font-size:2.2rem;color:var(--cc)}
+.cat h2{font-family:Fraunces,serif;font-size:clamp(1.9rem,4vw,2.8rem);margin:0}
+.cat header p{margin:.2em 0;color:#d8d2c4;font-size:1.08rem}
+.cat-count{margin-left:auto;font-family:Fraunces,serif;font-size:2.4rem;color:var(--cc)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.cap{background:#1d232e;border:1px solid #333c4a;border-top:4px solid var(--cc);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.cap-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.cap h3{margin:0;font-size:1.12rem;line-height:1.25}
+.cap p{margin:0;color:#d8d2c4;line-height:1.45;flex:1}
+.pill{flex:none;color:#14181F;background:var(--pc);font-weight:800;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 9px}
+.price{color:#D4AF37;font-weight:800}
+.hidden{display:none!important}
+.foot{margin-top:64px;background:#1d232e;border:1px solid #333c4a;border-radius:18px;padding:28px;text-align:center}
+.foot h2{font-family:Fraunces,serif;font-size:clamp(1.8rem,4vw,2.8rem);margin:.2em 0}.foot em{color:#D4AF37}
+.foot p{color:#d8d2c4} .foot a{color:#D4AF37;font-weight:800}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.cat-count{display:none}}
+@media print{.toolbar{display:none}body{background:#fff;color:#111}.cap,.stat{background:#fff}}
+</style></head><body><div class="wrap">
+<p class="eyebrow">Integrated Ambiance · Master capabilities · Internal review</p>
+<h1>Everything we can do.<br><em>Start small. Expand when it pays.</em></h1>
+<p class="lede">One core feeds every surface. Not every venue needs everything — pick the key services for your crowd today, grow together as it works.</p>
+<div class="stats">
+<div class="stat"><b>129</b><span>capabilities</span></div>
+<div class="stat"><b>11</b><span>service areas</span></div>
+<div class="stat"><b>24</b><span>live or proven</span></div>
+<div class="stat"><b>$29</b><span>per screen/mo, as low as</span></div>
+</div>
+<div class="toolbar"><div class="filters">
+<button class="allbtn on" data-f="All">All · 129</button><button class="filter" data-f="Live"><span class="dot" style="background:#7fb069"></span>Live · 11</button><button class="filter" data-f="Proven"><span class="dot" style="background:#4ea5d9"></span>Proven · 13</button><button class="filter" data-f="Built"><span class="dot" style="background:#D4AF37"></span>Built · 16</button><button class="filter" data-f="Design"><span class="dot" style="background:#e07a5f"></span>Design · 83</button><button class="filter" data-f="Parked"><span class="dot" style="background:#8d99ae"></span>Parked · 6</button>
+<input type="search" id="q" placeholder="Search capabilities…">
+</div><nav class="catnav"><a href="#cat-0" style="--cc:#D4AF37">◎ IA Core</a><a href="#cat-1" style="--cc:#B3232A">▣ Displays</a><a href="#cat-2" style="--cc:#D4AF37">⬢ Website</a><a href="#cat-3" style="--cc:#e07a5f">▶ Social Media</a><a href="#cat-4" style="--cc:#7fb069">✉ Reach</a><a href="#cat-5" style="--cc:#4ea5d9">▤ POS / Menu</a><a href="#cat-6" style="--cc:#c77dbb">★ Sponsors / Ads</a><a href="#cat-7" style="--cc:#8d99ae">▦ Back Office / Accounting</a><a href="#cat-8" style="--cc:#5bc0a7">▯ Member App</a><a href="#cat-9" style="--cc:#f2c14e">☝ Kiosk Interactive</a><a href="#cat-10" style="--cc:#a3b18a">✦ Grants &amp; Other Services</a></nav></div>
+<section class="cat" id="cat-0" style="--cc:#D4AF37">
+<header><div class="cat-icon">◎</div><div><h2>IA Core</h2><p>Enter once. Approve. Prove. Partner guidance.</p></div><div class="cat-count">14</div></header>
+<div class="grid"><article class="cap" data-status="Proven" data-cat="0" data-text="enter once, everywhere one entry feeds screens, website, social, kiosk, app and reach.">
+<div class="cap-top"><h3>Enter once, everywhere</h3><span class="pill" style="--pc:#4ea5d9">Proven</span></div>
+<p>One entry feeds screens, website, social, kiosk, app and Reach.</p><div class="price">Included</div></article><article class="cap" data-status="Proven" data-cat="0" data-text="dynamic templates slides/pages built from live data — never fixed images.">
+<div class="cap-top"><h3>Dynamic templates</h3><span class="pill" style="--pc:#4ea5d9">Proven</span></div>
+<p>Slides/pages built from live data — never fixed images.</p><div class="price">Included</div></article><article class="cap" data-status="Design" data-cat="0" data-text="approval gates venue approves before anything publishes; ai never auto-publishes.">
+<div class="cap-top"><h3>Approval gates</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Venue approves before anything publishes; AI never auto-publishes.</p><div class="price">Included</div></article><article class="cap" data-status="Built" data-cat="0" data-text="plays + qr-scan proof honest proof of play and engagement — no invented audience counts.">
+<div class="cap-top"><h3>Plays + QR-scan proof</h3><span class="pill" style="--pc:#D4AF37">Built</span></div>
+<p>Honest proof of play and engagement — no invented audience counts.</p><div class="price">Included</div></article><article class="cap" data-status="Proven" data-cat="0" data-text="partner-in-success guidance local-first advice on message + channel; screens are part, growing the room is the story.">
+<div class="cap-top"><h3>Partner-in-success guidance</h3><span class="pill" style="--pc:#4ea5d9">Proven</span></div>
+<p>Local-first advice on message + channel; screens are part, growing the room is the story.</p><div class="price">Included</div></article><article class="cap" data-status="Design" data-cat="0" data-text="accuracy audit check hours, events, menus and listings everywhere; completeness score.">
+<div class="cap-top"><h3>Accuracy audit</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Check hours, events, menus and listings everywhere; completeness score.</p><div class="price">TBD</div></article><article class="cap" data-status="Design" data-cat="0" data-text="ambiance core platform tenants, contacts, consent, campaigns — connectors, not forked hosts.">
+<div class="cap-top"><h3>Ambiance Core platform</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Tenants, contacts, consent, campaigns — connectors, not forked hosts.</p><div class="price">Included</div></article><article class="cap" data-status="Parked" data-cat="0" data-text="customer portal / sso one login across ia services; identity provider decision parked.">
+<div class="cap-top"><h3>Customer portal / SSO</h3><span class="pill" style="--pc:#8d99ae">Parked</span></div>
+<p>One login across IA services; identity provider decision parked.</p><div class="price">TBD</div></article><article class="cap" data-status="Design" data-cat="0" data-text="command center one operator view across venues, screens and channels.">
+<div class="cap-top"><h3>Command Center</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>One operator view across venues, screens and channels.</p><div class="price">TBD</div></article><article class="cap" data-status="Design" data-cat="0" data-text="volunteer workflows repeatable tasks/checklists for busy owners and volunteers.">
+<div class="cap-top"><h3>Volunteer Workflows</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Repeatable tasks/checklists for busy owners and volunteers.</p><div class="price">TBD</div></article><article class="cap" data-status="Parked" data-cat="0" data-text="card wizard (ai) ai suggests cards/clips, humans approve; per-feature paywalls.">
+<div class="cap-top"><h3>Card Wizard (AI)</h3><span class="pill" style="--pc:#8d99ae">Parked</span></div>
+<p>AI suggests cards/clips, humans approve; per-feature paywalls.</p><div class="price">Metered TBD</div></article><article class="cap" data-status="Design" data-cat="0" data-text="service board venue service requests and status in one place.">
+<div class="cap-top"><h3>Service Board</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Venue service requests and status in one place.</p><div class="price">TBD</div></article><article class="cap" data-status="Design" data-cat="0" data-text="hardware registry setup, in-service date, lifecycle; ia- vs client-provided first-class.">
+<div class="cap-top"><h3>Hardware registry</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Setup, in-service date, lifecycle; IA- vs client-provided first-class.</p><div class="price">Included</div></article><article class="cap" data-status="Parked" data-cat="0" data-text="ia-branded locked players shortlisted units; rfqs unsent, bench-gated.">
+<div class="cap-top"><h3>IA-branded locked players</h3><span class="pill" style="--pc:#8d99ae">Parked</span></div>
+<p>Shortlisted units; RFQs unsent, bench-gated.</p><div class="price">~$85/screen player</div></article></div></section><section class="cat" id="cat-1" style="--cc:#B3232A">
+<header><div class="cat-icon">▣</div><div><h2>Displays</h2><p>The room, alive tonight.</p></div><div class="cat-count">22</div></header>
+<div class="grid"><article class="cap" data-status="Live" data-cat="1" data-text="managed signage screens ia supplies players, client provides tvs; player moves to a replacement tv free.">
+<div class="cap-top"><h3>Managed signage screens</h3><span class="pill" style="--pc:#7fb069">Live</span></div>
+<p>IA supplies players, client provides TVs; player moves to a replacement TV free.</p><div class="price">$29/screen/mo</div></article><article class="cap" data-status="Live" data-cat="1" data-text="event cards tonight/this-week events from the calendar feed, auto-updated.">
+<div class="cap-top"><h3>Event cards</h3><span class="pill" style="--pc:#7fb069">Live</span></div>
+<p>Tonight/this-week events from the calendar feed, auto-updated.</p><div class="price">In $29/screen</div></article><article class="cap" data-status="Proven" data-cat="1" data-text="legacy content rescue old mp4/slides converted to verified widescreen cards (29 at santiam, 14 live).">
+<div class="cap-top"><h3>Legacy content rescue</h3><span class="pill" style="--pc:#4ea5d9">Proven</span></div>
+<p>Old MP4/slides converted to verified widescreen cards (29 at Santiam, 14 live).</p><div class="price">Setup TBD</div></article><article class="cap" data-status="Proven" data-cat="1" data-text="menu boards live menu from pos feed with dayparts.">
+<div class="cap-top"><h3>Menu boards</h3><span class="pill" style="--pc:#4ea5d9">Proven</span></div>
+<p>Live menu from POS feed with dayparts.</p><div class="price">POS Sync +$29/+$49</div></article><article class="cap" data-status="Built" data-cat="1" data-text="sponsor cards professionally designed, one message, sponsor brand first.">
+<div class="cap-top"><h3>Sponsor cards</h3><span class="pill" style="--pc:#D4AF37">Built</span></div>
+<p>Professionally designed, one message, sponsor brand first.</p><div class="price">See Sponsors</div></article><article class="cap" data-status="Proven" data-cat="1" data-text="live sports + ticker cable/directv on hdmi-in with ticker under the game (native tcl proven).">
+<div class="cap-top"><h3>Live sports + ticker</h3><span class="pill" style="--pc:#4ea5d9">Proven</span></div>
+<p>Cable/DirecTV on HDMI-in with ticker under the game (native TCL proven).</p><div class="price">In $29/screen</div></article><article class="cap" data-status="Design" data-cat="1" data-text="camera feeds reolink rtsp feeds to screens, ≤2 tvs per feed.">
+<div class="cap-top"><h3>Camera feeds</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Reolink RTSP feeds to screens, ≤2 TVs per feed.</p><div class="price">TBD</div></article><article class="cap" data-status="Design" data-cat="1" data-text="door watch entrance camera on interior screens so staff see arrivals.">
+<div class="cap-top"><h3>Door Watch</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Entrance camera on interior screens so staff see arrivals.</p><div class="price">TBD</div></article><article class="cap" data-status="Live" data-cat="1" data-text="weather loop slide everyday warnings in the normal loop; quiet all-clear when clear.">
+<div class="cap-top"><h3>Weather loop slide</h3><span class="pill" style="--pc:#7fb069">Live</span></div>
+<p>Everyday warnings in the normal loop; quiet all-clear when clear.</p><div class="price">Included</div></article><article class="cap" data-status="Built" data-cat="1" data-text="extreme-alert takeover full-screen cap takeover, extreme severity only.">
+<div class="cap-top"><h3>Extreme-alert takeover</h3><span class="pill" style="--pc:#D4AF37">Built</span></div>
+<p>Full-screen CAP takeover, Extreme severity only.</p><div class="price">Included</div></article><article class="cap" data-status="Live" data-cat="1" data-text="86 / sold out overlay stamp on the existing slide, per-event qr/pin flip from the kitchen.">
+<div class="cap-top"><h3>86 / Sold Out overlay</h3><span class="pill" style="--pc:#7fb069">Live</span></div>
+<p>Stamp on the existing slide, per-event QR/PIN flip from the kitchen.</p><div class="price">Included</div></article><article class="cap" data-status="Live" data-cat="1" data-text="next up board upcoming events board fed by the calendar.">
+<div class="cap-top"><h3>Next Up board</h3><span class="pill" style="--pc:#7fb069">Live</span></div>
+<p>Upcoming events board fed by the calendar.</p><div class="price">Included</div></article><article class="cap" data-status="Proven" data-cat="1" data-text="native google tv playback passing tv class runs the player natively — no extra box.">
+<div class="cap-top"><h3>Native Google TV playback</h3><span class="pill" style="--pc:#4ea5d9">Proven</span></div>
+<p>Passing TV class runs the player natively — no extra box.</p><div class="price">Included</div></article><article class="cap" data-status="Proven" data-cat="1" data-text="standard player + 3-day bench onn-class player, h.265 hd required, bench before fleet.">
+<div class="cap-top"><h3>Standard player + 3-day bench</h3><span class="pill" style="--pc:#4ea5d9">Proven</span></div>
+<p>onn-class player, H.265 HD required, bench before fleet.</p><div class="price">~$85/screen</div></article><article class="cap" data-status="Built" data-cat="1" data-text="branded player app ia-branded player; rebuild + howard release-signing before provisioning.">
+<div class="cap-top"><h3>Branded player app</h3><span class="pill" style="--pc:#D4AF37">Built</span></div>
+<p>IA-branded player; rebuild + Howard release-signing before provisioning.</p><div class="price">Included</div></article><article class="cap" data-status="Design" data-cat="1" data-text="player kiosk/launcher mode home launcher + boot auto-start/watchdog so screens recover themselves.">
+<div class="cap-top"><h3>Player kiosk/launcher mode</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>HOME launcher + boot auto-start/watchdog so screens recover themselves.</p><div class="price">Included</div></article><article class="cap" data-status="Parked" data-cat="1" data-text="offline proof-of-play ~week of offline plays in mysigns 3.5.0; update parked mid-proof.">
+<div class="cap-top"><h3>Offline proof-of-play</h3><span class="pill" style="--pc:#8d99ae">Parked</span></div>
+<p>~Week of offline plays in mysigns 3.5.0; update parked mid-proof.</p><div class="price">Included</div></article><article class="cap" data-status="Design" data-cat="1" data-text="cloud media storage (r2) s3-compatible storage, free egress for player downloads; staging after proof pack.">
+<div class="cap-top"><h3>Cloud media storage (R2)</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>S3-compatible storage, free egress for player downloads; staging after proof pack.</p><div class="price">~$1.50/mo per 100GB</div></article><article class="cap" data-status="Parked" data-cat="1" data-text="audience counting on-device, opt-in counting camera — only way we promise headcounts.">
+<div class="cap-top"><h3>Audience counting</h3><span class="pill" style="--pc:#8d99ae">Parked</span></div>
+<p>On-device, opt-in counting camera — only way we promise headcounts.</p><div class="price">Draft +$12/screen/mo</div></article><article class="cap" data-status="Parked" data-cat="1" data-text="room &amp; restroom status signs occupancy/status displays; captured, not sold during proof.">
+<div class="cap-top"><h3>Room &amp; restroom status signs</h3><span class="pill" style="--pc:#8d99ae">Parked</span></div>
+<p>Occupancy/status displays; captured, not sold during proof.</p><div class="price">TBD</div></article><article class="cap" data-status="Design" data-cat="1" data-text="led reader-board help identify/control legacy led boards (trio survey done).">
+<div class="cap-top"><h3>LED reader-board help</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Identify/control legacy LED boards (Trio survey done).</p><div class="price">TBD</div></article><article class="cap" data-status="Design" data-cat="1" data-text="site cache venue-local cache downloads once, serves every screen on the lan.">
+<div class="cap-top"><h3>Site cache</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Venue-local cache downloads once, serves every screen on the LAN.</p><div class="price">TBD</div></article></div></section><section class="cat" id="cat-2" style="--cc:#D4AF37">
+<header><div class="cat-icon">⬢</div><div><h2>Website</h2><p>Found, accurate, chosen.</p></div><div class="cat-count">15</div></header>
+<div class="grid"><article class="cap" data-status="Live" data-cat="2" data-text="custom website customer-facing &#x27;custom website&#x27; — never vendor/tech names.">
+<div class="cap-top"><h3>Custom website</h3><span class="pill" style="--pc:#7fb069">Live</span></div>
+<p>Customer-facing &#x27;custom website&#x27; — never vendor/tech names.</p><div class="price">+$49/mo</div></article><article class="cap" data-status="Design" data-cat="2" data-text="website build build included on 12-month term.">
+<div class="cap-top"><h3>Website build</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Build included on 12-month term.</p><div class="price">$499 otherwise</div></article><article class="cap" data-status="Built" data-cat="2" data-text="ia wordpress theme 2027 landing/why/solutions templates, menus, plugin-ready; not yet installed.">
+<div class="cap-top"><h3>IA WordPress theme 2027</h3><span class="pill" style="--pc:#D4AF37">Built</span></div>
+<p>Landing/Why/Solutions templates, menus, plugin-ready; not yet installed.</p><div class="price">Included</div></article><article class="cap" data-status="Live" data-cat="2" data-text="events &amp; hours pages crawlable, accurate — what google and ai summaries pull from.">
+<div class="cap-top"><h3>Events &amp; hours pages</h3><span class="pill" style="--pc:#7fb069">Live</span></div>
+<p>Crawlable, accurate — what Google and AI summaries pull from.</p><div class="price">In Website</div></article><article class="cap" data-status="Built" data-cat="2" data-text="what&#x27;s on embed live events widget for the venue site, then social.">
+<div class="cap-top"><h3>What&#x27;s On embed</h3><span class="pill" style="--pc:#D4AF37">Built</span></div>
+<p>Live events widget for the venue site, then social.</p><div class="price">Included</div></article><article class="cap" data-status="Design" data-cat="2" data-text="google business profile accurate hours/photos/posts; updated profiles get ~5× views.">
+<div class="cap-top"><h3>Google Business Profile</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Accurate hours/photos/posts; updated profiles get ~5× views.</p><div class="price">In Website/Reach</div></article><article class="cap" data-status="Design" data-cat="2" data-text="google search &amp; maps presence be found where 61% of local searches start.">
+<div class="cap-top"><h3>Google Search &amp; Maps presence</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Be found where 61% of local searches start.</p><div class="price">In Website</div></article><article class="cap" data-status="Design" data-cat="2" data-text="local seo / ai-search readiness structured localbusiness/event/menu data, consistent listings.">
+<div class="cap-top"><h3>Local SEO / AI-search readiness</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Structured LocalBusiness/Event/Menu data, consistent listings.</p><div class="price">TBD</div></article><article class="cap" data-status="Built" data-cat="2" data-text="online rentals hall/room rental inquiry and booking flow.">
+<div class="cap-top"><h3>Online rentals</h3><span class="pill" style="--pc:#D4AF37">Built</span></div>
+<p>Hall/room rental inquiry and booking flow.</p><div class="price">TBD</div></article><article class="cap" data-status="Built" data-cat="2" data-text="content approvals calendar approvals pipeline; boards are mirrors, approvals live in one place.">
+<div class="cap-top"><h3>Content approvals</h3><span class="pill" style="--pc:#D4AF37">Built</span></div>
+<p>Calendar approvals pipeline; boards are mirrors, approvals live in one place.</p><div class="price">Included</div></article><article class="cap" data-status="Live" data-cat="2" data-text="officer profiles profile builder: photo, state outline, stacked badge plates, /officer/&lt;name&gt;/.">
+<div class="cap-top"><h3>Officer profiles</h3><span class="pill" style="--pc:#7fb069">Live</span></div>
+<p>Profile Builder: photo, state outline, stacked badge plates, /officer/&lt;name&gt;/.</p><div class="price">Included</div></article><article class="cap" data-status="Live" data-cat="2" data-text="contact &amp; forms one contact page, forms routed to the right people.">
+<div class="cap-top"><h3>Contact &amp; forms</h3><span class="pill" style="--pc:#7fb069">Live</span></div>
+<p>One contact page, forms routed to the right people.</p><div class="price">Included</div></article><article class="cap" data-status="Design" data-cat="2" data-text="hosting &amp; migration managed hosting path (ionos → racknerd at expiry, manual migration).">
+<div class="cap-top"><h3>Hosting &amp; migration</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Managed hosting path (IONOS → RackNerd at expiry, manual migration).</p><div class="price">TBD</div></article><article class="cap" data-status="Design" data-cat="2" data-text="industry solution pages proven mixes by venue type: lodges, restaurants/bars, retail.">
+<div class="cap-top"><h3>Industry solution pages</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Proven mixes by venue type: lodges, restaurants/bars, retail.</p><div class="price">Included</div></article><article class="cap" data-status="Live" data-cat="2" data-text="why / solutions / kiosk pages visual selling pages: one-channel story, wheel, touch demo.">
+<div class="cap-top"><h3>Why / Solutions / Kiosk pages</h3><span class="pill" style="--pc:#7fb069">Live</span></div>
+<p>Visual selling pages: one-channel story, wheel, touch demo.</p><div class="price">Included</div></article></div></section><section class="cat" id="cat-3" style="--cc:#e07a5f">
+<header><div class="cat-icon">▶</div><div><h2>Social Media</h2><p>Motion that stops thumbs.</p></div><div class="cat-count">8</div></header>
+<div class="grid"><article class="cap" data-status="Design" data-cat="3" data-text="social management posts kept fresh in minutes a week of venue time.">
+<div class="cap-top"><h3>Social management</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Posts kept fresh in minutes a week of venue time.</p><div class="price">+$29/mo</div></article><article class="cap" data-status="Design" data-cat="3" data-text="raw short clips real room, real food, real people — beats polished flyer graphics.">
+<div class="cap-top"><h3>Raw short clips</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Real room, real food, real people — beats polished flyer graphics.</p><div class="price">In Social</div></article><article class="cap" data-status="Design" data-cat="3" data-text="tiktok local short-video presence where the crowd actually is.">
+<div class="cap-top"><h3>TikTok</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Local short-video presence where the crowd actually is.</p><div class="price">In Social</div></article><article class="cap" data-status="Design" data-cat="3" data-text="facebook / instagram posts events and specials syndicated from the same single entry.">
+<div class="cap-top"><h3>Facebook / Instagram posts</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Events and specials syndicated from the same single entry.</p><div class="price">In Social</div></article><article class="cap" data-status="Design" data-cat="3" data-text="review highlights reviews/testimonials as cards — proof beats discounts.">
+<div class="cap-top"><h3>Review highlights</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Reviews/testimonials as cards — proof beats discounts.</p><div class="price">TBD</div></article><article class="cap" data-status="Design" data-cat="3" data-text="sponsor stories sponsor features across social + screens from one entry.">
+<div class="cap-top"><h3>Sponsor stories</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Sponsor features across social + screens from one entry.</p><div class="price">See Sponsors</div></article><article class="cap" data-status="Proven" data-cat="3" data-text="powerpoint/png bridge kristin&#x27;s habit respected: single-slide updates, approval gates screens.">
+<div class="cap-top"><h3>PowerPoint/PNG bridge</h3><span class="pill" style="--pc:#4ea5d9">Proven</span></div>
+<p>Kristin&#x27;s habit respected: single-slide updates, approval gates screens.</p><div class="price">Included</div></article><article class="cap" data-status="Design" data-cat="3" data-text="shares/saves guidance optimize for visit intent signals, not vanity likes.">
+<div class="cap-top"><h3>Shares/saves guidance</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Optimize for visit intent signals, not vanity likes.</p><div class="price">Included</div></article></div></section><section class="cat" id="cat-4" style="--cc:#7fb069">
+<header><div class="cat-icon">✉</div><div><h2>Reach</h2><p>Regulars, reminded directly.</p></div><div class="cat-count">8</div></header>
+<div class="grid"><article class="cap" data-status="Design" data-cat="4" data-text="email campaigns weekly digest + event pushes to the venue&#x27;s own list.">
+<div class="cap-top"><h3>Email campaigns</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Weekly digest + event pushes to the venue&#x27;s own list.</p><div class="price">+$19/+$29/+$39</div></article><article class="cap" data-status="Design" data-cat="4" data-text="text messages day-of reminders by opt-in category; ~51% opens vs 24% email.">
+<div class="cap-top"><h3>Text messages</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Day-of reminders by opt-in category; ~51% opens vs 24% email.</p><div class="price">In Reach tiers</div></article><article class="cap" data-status="Design" data-cat="4" data-text="direct-list building qr signup cards on screens/kiosk; list belongs to the venue.">
+<div class="cap-top"><h3>Direct-list building</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>QR signup cards on screens/kiosk; list belongs to the venue.</p><div class="price">Included</div></article><article class="cap" data-status="Design" data-cat="4" data-text="automations monday digest, fundraiser/renewal pushes, urgent alerts.">
+<div class="cap-top"><h3>Automations</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Monday digest, fundraiser/renewal pushes, urgent alerts.</p><div class="price">In Reach</div></article><article class="cap" data-status="Design" data-cat="4" data-text="google ads (local) radius/drive-time targeting — only people who can walk in.">
+<div class="cap-top"><h3>Google Ads (local)</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Radius/drive-time targeting — only people who can walk in.</p><div class="price">Mgmt TBD + ad spend</div></article><article class="cap" data-status="Design" data-cat="4" data-text="demographics review per-venue ages/families/incomes/commutes → message + channel guidance.">
+<div class="cap-top"><h3>Demographics review</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Per-venue ages/families/incomes/commutes → message + channel guidance.</p><div class="price">Included w/ partner</div></article><article class="cap" data-status="Design" data-cat="4" data-text="no-wasted-spend targeting never chase non-target customers with ads or effort.">
+<div class="cap-top"><h3>No-wasted-spend targeting</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Never chase non-target customers with ads or effort.</p><div class="price">Included</div></article><article class="cap" data-status="Design" data-cat="4" data-text="consent &amp; compliance tcpa/can-spam by design: double opt-in, stop/help, quiet hours.">
+<div class="cap-top"><h3>Consent &amp; compliance</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>TCPA/CAN-SPAM by design: double opt-in, STOP/HELP, quiet hours.</p><div class="price">Included</div></article></div></section><section class="cat" id="cat-5" style="--cc:#4ea5d9">
+<header><div class="cat-icon">▤</div><div><h2>POS / Menu</h2><p>The register tells the truth.</p></div><div class="cat-count">10</div></header>
+<div class="grid"><article class="cap" data-status="Proven" data-cat="5" data-text="shift4 menu import real import approved: 210 items into the live menu feed.">
+<div class="cap-top"><h3>Shift4 menu import</h3><span class="pill" style="--pc:#4ea5d9">Proven</span></div>
+<p>Real import approved: 210 items into the live menu feed.</p><div class="price">POS Sync +$29/+$49</div></article><article class="cap" data-status="Proven" data-cat="5" data-text="live menu feed one catalog feeds screens, website, qr menu and specials.">
+<div class="cap-top"><h3>Live menu feed</h3><span class="pill" style="--pc:#4ea5d9">Proven</span></div>
+<p>One catalog feeds screens, website, QR menu and specials.</p><div class="price">In POS Sync</div></article><article class="cap" data-status="Built" data-cat="5" data-text="dayparting breakfast/lunch/dinner menus switch themselves.">
+<div class="cap-top"><h3>Dayparting</h3><span class="pill" style="--pc:#D4AF37">Built</span></div>
+<p>Breakfast/lunch/dinner menus switch themselves.</p><div class="price">In POS Sync</div></article><article class="cap" data-status="Design" data-cat="5" data-text="86 sync from pos sold-out at the register flips every surface.">
+<div class="cap-top"><h3>86 sync from POS</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Sold-out at the register flips every surface.</p><div class="price">In POS Sync</div></article><article class="cap" data-status="Design" data-cat="5" data-text="scheduled-report ingest shift4 reports auto-imported; format/mailbox gated.">
+<div class="cap-top"><h3>Scheduled-report ingest</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Shift4 reports auto-imported; format/mailbox gated.</p><div class="price">In POS Sync</div></article><article class="cap" data-status="Design" data-cat="5" data-text="sales-lift reporting did the special actually sell? plays vs pos aggregates.">
+<div class="cap-top"><h3>Sales-lift reporting</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Did the special actually sell? Plays vs POS aggregates.</p><div class="price">TBD</div></article><article class="cap" data-status="Design" data-cat="5" data-text="inventory-aware promotion push what needs to move, hide what&#x27;s gone.">
+<div class="cap-top"><h3>Inventory-aware promotion</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Push what needs to move, hide what&#x27;s gone.</p><div class="price">TBD</div></article><article class="cap" data-status="Design" data-cat="5" data-text="ticketing / seat counts event tickets and remaining seats from pos.">
+<div class="cap-top"><h3>Ticketing / seat counts</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Event tickets and remaining seats from POS.</p><div class="price">TBD</div></article><article class="cap" data-status="Design" data-cat="5" data-text="queen of hearts / jackpot live jackpot amount on screens from pos.">
+<div class="cap-top"><h3>Queen of Hearts / jackpot</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Live jackpot amount on screens from POS.</p><div class="price">TBD</div></article><article class="cap" data-status="Design" data-cat="5" data-text="loyalty &amp; gift-card qrs scan-to-join/scan-to-buy on cards and kiosk.">
+<div class="cap-top"><h3>Loyalty &amp; gift-card QRs</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Scan-to-join/scan-to-buy on cards and kiosk.</p><div class="price">TBD</div></article></div></section><section class="cat" id="cat-6" style="--cc:#c77dbb">
+<header><div class="cat-icon">★</div><div><h2>Sponsors / Ads</h2><p>Local sponsors, professionally shown.</p></div><div class="cat-count">7</div></header>
+<div class="grid"><article class="cap" data-status="Built" data-cat="6" data-text="ambiance ads scheduler one widget, due sponsor card served; ≤20% sponsor time, venue items between.">
+<div class="cap-top"><h3>Ambiance Ads scheduler</h3><span class="pill" style="--pc:#D4AF37">Built</span></div>
+<p>One widget, due sponsor card served; ≤20% sponsor time, venue items between.</p><div class="price">Included</div></article><article class="cap" data-status="Design" data-cat="6" data-text="sponsor tiers &amp; floors draft floors $25/$50/$75; aeries/venues sell slots, ia is sponsor #1.">
+<div class="cap-top"><h3>Sponsor tiers &amp; floors</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Draft floors $25/$50/$75; aeries/venues sell slots, IA is sponsor #1.</p><div class="price">$25/$50/$75 draft</div></article><article class="cap" data-status="Built" data-cat="6" data-text="per-ad reports plays, screens, qr scans; audience &#x27;not measured&#x27; without a counting camera.">
+<div class="cap-top"><h3>Per-ad reports</h3><span class="pill" style="--pc:#D4AF37">Built</span></div>
+<p>Plays, screens, QR scans; audience &#x27;not measured&#x27; without a counting camera.</p><div class="price">Included</div></article><article class="cap" data-status="Design" data-cat="6" data-text="sponsor directory sponsors browsable on kiosk and website.">
+<div class="cap-top"><h3>Sponsor directory</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Sponsors browsable on kiosk and website.</p><div class="price">Included</div></article><article class="cap" data-status="Design" data-cat="6" data-text="founding sponsor credit santiam model: list $115, venue pays $39, ia sponsor credit $76 (unsigned).">
+<div class="cap-top"><h3>Founding sponsor credit</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Santiam model: list $115, venue pays $39, IA sponsor credit $76 (unsigned).</p><div class="price">Venue-specific</div></article><article class="cap" data-status="Design" data-cat="6" data-text="stripe billing connect + billing design; no stripe account yet.">
+<div class="cap-top"><h3>Stripe billing</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Connect + Billing design; no Stripe account yet.</p><div class="price">TBD</div></article><article class="cap" data-status="Design" data-cat="6" data-text="grand aerie hq channel opt-in hq content ≤20% + activation donation; ia never takes % of donations.">
+<div class="cap-top"><h3>Grand Aerie HQ channel</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Opt-in HQ content ≤20% + activation donation; IA never takes % of donations.</p><div class="price">Partner pricing TBD</div></article></div></section><section class="cat" id="cat-7" style="--cc:#8d99ae">
+<header><div class="cat-icon">▦</div><div><h2>Back Office / Accounting</h2><p>Simple for volunteers, serious underneath.</p></div><div class="cat-count">12</div></header>
+<div class="grid"><article class="cap" data-status="Design" data-cat="7" data-text="lodge back office dolibarr + foe layer; ia never holds lodge funds, cpa files.">
+<div class="cap-top"><h3>Lodge Back Office</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Dolibarr + FOE layer; IA never holds lodge funds, CPA files.</p><div class="price">+$49/mo/aerie</div></article><article class="cap" data-status="Design" data-cat="7" data-text="back office setup waived on 12-month full-stack.">
+<div class="cap-top"><h3>Back Office setup</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Waived on 12-month full-stack.</p><div class="price">$299 setup</div></article><article class="cap" data-status="Design" data-cat="7" data-text="lodge finance simple interface big-tile forms for secretary/treasurer/assistants; complex work stays in dolibarr.">
+<div class="cap-top"><h3>Lodge Finance simple interface</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Big-tile forms for secretary/treasurer/assistants; complex work stays in Dolibarr.</p><div class="price">In Back Office</div></article><article class="cap" data-status="Design" data-cat="7" data-text="add a bill (scan/ocr) photo/pdf of a bill, pre-filled, human confirms.">
+<div class="cap-top"><h3>Add a Bill (scan/OCR)</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Photo/PDF of a bill, pre-filled, human confirms.</p><div class="price">In Back Office</div></article><article class="cap" data-status="Design" data-cat="7" data-text="money in import shift4 revenue auto-categorized to revenue centers/funds, exceptions flagged.">
+<div class="cap-top"><h3>Money In import</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Shift4 revenue auto-categorized to revenue centers/funds, exceptions flagged.</p><div class="price">In Back Office</div></article><article class="cap" data-status="Design" data-cat="7" data-text="weekly / bills / treasurer reports spreadsheet tabs recreated as queries — weekly, bills, treasurer, minutes, accounts.">
+<div class="cap-top"><h3>Weekly / Bills / Treasurer reports</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Spreadsheet tabs recreated as queries — Weekly, Bills, Treasurer, Minutes, Accounts.</p><div class="price">In Back Office</div></article><article class="cap" data-status="Design" data-cat="7" data-text="fund discipline general/social/building/benefit enforced on every transaction (dropdown, never free text).">
+<div class="cap-top"><h3>Fund discipline</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>General/Social/Building/Benefit enforced on every transaction (dropdown, never free text).</p><div class="price">Included</div></article><article class="cap" data-status="Design" data-cat="7" data-text="separation of duties assistant enters, secretary receipts, trustees count/approve, treasurer deposits.">
+<div class="cap-top"><h3>Separation of duties</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Assistant enters, Secretary receipts, Trustees count/approve, Treasurer deposits.</p><div class="price">Included</div></article><article class="cap" data-status="Built" data-cat="7" data-text="trustees hub trustee workspace: documents, decisions, read-only finance views.">
+<div class="cap-top"><h3>Trustees Hub</h3><span class="pill" style="--pc:#D4AF37">Built</span></div>
+<p>Trustee workspace: documents, decisions, read-only finance views.</p><div class="price">TBD</div></article><article class="cap" data-status="Built" data-cat="7" data-text="bingo manager session ledger: inventory, sales, prizes, rake, doj-ready close; sandbox-proven.">
+<div class="cap-top"><h3>Bingo Manager</h3><span class="pill" style="--pc:#D4AF37">Built</span></div>
+<p>Session ledger: inventory, sales, prizes, rake, DOJ-ready close; sandbox-proven.</p><div class="price">TBD</div></article><article class="cap" data-status="Design" data-cat="7" data-text="challenge-coin program design, vendor economics, $10 lodge price point; rfqs unsent.">
+<div class="cap-top"><h3>Challenge-coin program</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Design, vendor economics, $10 lodge price point; RFQs unsent.</p><div class="price">Coin ~$10 retail</div></article><article class="cap" data-status="Design" data-cat="7" data-text="990-ready reports clean exports for the cpa; state gaming rules configurable.">
+<div class="cap-top"><h3>990-ready reports</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Clean exports for the CPA; state gaming rules configurable.</p><div class="price">In Back Office</div></article></div></section><section class="cat" id="cat-8" style="--cc:#5bc0a7">
+<header><div class="cat-icon">▯</div><div><h2>Member App</h2><p>One app, every aerie and org.</p></div><div class="cat-count">14</div></header>
+<div class="grid"><article class="cap" data-status="Design" data-cat="8" data-text="single app + unit picker multi-aerie/multi-fraternal-org; roster-backed auth, card qr is a claim not proof.">
+<div class="cap-top"><h3>Single app + unit picker</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Multi-aerie/multi-fraternal-org; roster-backed auth, card QR is a claim not proof.</p><div class="price">Per-unit TBD</div></article><article class="cap" data-status="Design" data-cat="8" data-text="events &amp; rsvp what&#x27;s happening, schedule, reminders.">
+<div class="cap-top"><h3>Events &amp; RSVP</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>What&#x27;s happening, schedule, reminders.</p><div class="price">In Member App</div></article><article class="cap" data-status="Design" data-cat="8" data-text="volunteer / get involved shifts, committees, proposer journey.">
+<div class="cap-top"><h3>Volunteer / get involved</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Shifts, committees, proposer journey.</p><div class="price">In Member App</div></article><article class="cap" data-status="Design" data-cat="8" data-text="officers in-app officer profiles + contact through the app — no email/phone exposed.">
+<div class="cap-top"><h3>Officers in-app</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Officer profiles + contact through the app — no email/phone exposed.</p><div class="price">In Member App</div></article><article class="cap" data-status="Design" data-cat="8" data-text="group chat members, officers-only, trustees-only and committee groups.">
+<div class="cap-top"><h3>Group chat</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Members, officers-only, trustees-only and committee groups.</p><div class="price">In Member App</div></article><article class="cap" data-status="Design" data-cat="8" data-text="surveys simple surveys to any/all groups, or public.">
+<div class="cap-top"><h3>Surveys</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Simple surveys to any/all groups, or public.</p><div class="price">In Member App</div></article><article class="cap" data-status="Design" data-cat="8" data-text="committees fixed + special, configurable; chat + shared files per committee.">
+<div class="cap-top"><h3>Committees</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Fixed + special, configurable; chat + shared files per committee.</p><div class="price">In Member App</div></article><article class="cap" data-status="Design" data-cat="8" data-text="finance status views bar receipts, fundraising and account status by permission tier.">
+<div class="cap-top"><h3>Finance status views</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Bar receipts, fundraising and account status by permission tier.</p><div class="price">In Member App</div></article><article class="cap" data-status="Design" data-cat="8" data-text="officer duty dashboards per-position tools from foe training docs: secretary, treasurer, trustees, auditor…">
+<div class="cap-top"><h3>Officer duty dashboards</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Per-position tools from FOE training docs: Secretary, Treasurer, Trustees, Auditor…</p><div class="price">In Member App</div></article><article class="cap" data-status="Design" data-cat="8" data-text="permissions framework capability roles, 8 isolation domains, term auto-revoke, audit log.">
+<div class="cap-top"><h3>Permissions framework</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Capability roles, 8 isolation domains, term auto-revoke, audit log.</p><div class="price">Included</div></article><article class="cap" data-status="Design" data-cat="8" data-text="push notifications opt-in, content-free for sensitive domains.">
+<div class="cap-top"><h3>Push notifications</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Opt-in, content-free for sensitive domains.</p><div class="price">In Member App</div></article><article class="cap" data-status="Design" data-cat="8" data-text="dues status / pay status first, payment in v2.">
+<div class="cap-top"><h3>Dues status / pay</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Status first, payment in v2.</p><div class="price">TBD</div></article><article class="cap" data-status="Design" data-cat="8" data-text="confidential disputes mediation/trial firewall; never syndicated to screens/social.">
+<div class="cap-top"><h3>Confidential disputes</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Mediation/trial firewall; never syndicated to screens/social.</p><div class="price">TBD</div></article><article class="cap" data-status="Design" data-cat="8" data-text="auxiliary linked unit auxiliary as linked tenant with its own boundary.">
+<div class="cap-top"><h3>Auxiliary linked unit</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Auxiliary as linked tenant with its own boundary.</p><div class="price">TBD</div></article></div></section><section class="cat" id="cat-9" style="--cc:#f2c14e">
+<header><div class="cat-icon">☝</div><div><h2>Kiosk Interactive</h2><p>Touch it. Explore it.</p></div><div class="cat-count">9</div></header>
+<div class="grid"><article class="cap" data-status="Built" data-cat="9" data-text="interactive touch kiosk floor-stand/lobby touch display running the same core content.">
+<div class="cap-top"><h3>Interactive touch kiosk</h3><span class="pill" style="--pc:#D4AF37">Built</span></div>
+<p>Floor-stand/lobby touch display running the same Core content.</p><div class="price">$29/screen/mo</div></article><article class="cap" data-status="Built" data-cat="9" data-text="tap demo: events/menu/rentals/join/sponsors working demo with sold out stamps and back navigation.">
+<div class="cap-top"><h3>Tap demo: Events/Menu/Rentals/Join/Sponsors</h3><span class="pill" style="--pc:#D4AF37">Built</span></div>
+<p>Working demo with Sold Out stamps and Back navigation.</p><div class="price">Included</div></article><article class="cap" data-status="Built" data-cat="9" data-text="idle attract mode 14-second reset to &#x27;tap to explore&#x27; like a real kiosk.">
+<div class="cap-top"><h3>Idle attract mode</h3><span class="pill" style="--pc:#D4AF37">Built</span></div>
+<p>14-second reset to &#x27;Tap to explore&#x27; like a real kiosk.</p><div class="price">Included</div></article><article class="cap" data-status="Design" data-cat="9" data-text="event finder browse tonight/this week at the door.">
+<div class="cap-top"><h3>Event finder</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Browse tonight/this week at the door.</p><div class="price">In Kiosk</div></article><article class="cap" data-status="Design" data-cat="9" data-text="rental inquiry check the hall, start the booking.">
+<div class="cap-top"><h3>Rental inquiry</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Check the hall, start the booking.</p><div class="price">In Kiosk</div></article><article class="cap" data-status="Design" data-cat="9" data-text="volunteer / join signup scan or tap to get involved.">
+<div class="cap-top"><h3>Volunteer / join signup</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Scan or tap to get involved.</p><div class="price">In Kiosk</div></article><article class="cap" data-status="Design" data-cat="9" data-text="check-in &amp; door watch arrival awareness at the entrance.">
+<div class="cap-top"><h3>Check-in &amp; Door Watch</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Arrival awareness at the entrance.</p><div class="price">TBD</div></article><article class="cap" data-status="Design" data-cat="9" data-text="wayfinding rooms, restrooms, tonight&#x27;s room.">
+<div class="cap-top"><h3>Wayfinding</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Rooms, restrooms, tonight&#x27;s room.</p><div class="price">TBD</div></article><article class="cap" data-status="Design" data-cat="9" data-text="public layer, member layer kiosk = guest view; member app = member view. same feed, different doors.">
+<div class="cap-top"><h3>Public layer, member layer</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Kiosk = guest view; Member App = member view. Same feed, different doors.</p><div class="price">Included</div></article></div></section><section class="cat" id="cat-10" style="--cc:#a3b18a">
+<header><div class="cat-icon">✦</div><div><h2>Grants &amp; Other Services</h2><p>Partner help beyond the screens.</p></div><div class="cat-count">10</div></header>
+<div class="grid"><article class="cap" data-status="Live" data-cat="10" data-text="60-day pilot $0 pilot, price after pilot in writing, founding rate locked 12 months, cancel anytime.">
+<div class="cap-top"><h3>60-Day Pilot</h3><span class="pill" style="--pc:#7fb069">Live</span></div>
+<p>$0 pilot, price after pilot in writing, founding rate locked 12 months, cancel anytime.</p><div class="price">$0 pilot</div></article><article class="cap" data-status="Design" data-cat="10" data-text="bundles visible line items first; bundle is an explicit discount.">
+<div class="cap-top"><h3>Bundles</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Visible line items first; bundle is an explicit discount.</p><div class="price">$115/$145/$175</div></article><article class="cap" data-status="Proven" data-cat="10" data-text="setup &amp; install standard kits, bench-first, verified prices/specs before buying.">
+<div class="cap-top"><h3>Setup &amp; install</h3><span class="pill" style="--pc:#4ea5d9">Proven</span></div>
+<p>Standard kits, bench-first, verified prices/specs before buying.</p><div class="price">$199 setup, waived founding/12-mo</div></article><article class="cap" data-status="Proven" data-cat="10" data-text="grant research ford family good neighbor, usda community facilities routes identified for santiam.">
+<div class="cap-top"><h3>Grant research</h3><span class="pill" style="--pc:#4ea5d9">Proven</span></div>
+<p>Ford Family Good Neighbor, USDA Community Facilities routes identified for Santiam.</p><div class="price">TBD</div></article><article class="cap" data-status="Design" data-cat="10" data-text="trustee grant pack roof/signboard pack offered; go/no-go pending, tax-status gate.">
+<div class="cap-top"><h3>Trustee grant pack</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Roof/signboard pack offered; go/no-go pending, tax-status gate.</p><div class="price">TBD</div></article><article class="cap" data-status="Design" data-cat="10" data-text="building-project support signboard/roof quotes and project coordination help.">
+<div class="cap-top"><h3>Building-project support</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Signboard/roof quotes and project coordination help.</p><div class="price">TBD</div></article><article class="cap" data-status="Design" data-cat="10" data-text="venue-type bundles lodges &amp; clubs / restaurants &amp; bars / retail &amp; services proven mixes.">
+<div class="cap-top"><h3>Venue-type bundles</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Lodges &amp; Clubs / Restaurants &amp; Bars / Retail &amp; Services proven mixes.</p><div class="price">See Bundles</div></article><article class="cap" data-status="Design" data-cat="10" data-text="sponsorship enablement help venues sell sponsor slots; target 2 sponsors by dec 31 at santiam.">
+<div class="cap-top"><h3>Sponsorship enablement</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Help venues sell sponsor slots; target 2 sponsors by Dec 31 at Santiam.</p><div class="price">Included</div></article><article class="cap" data-status="Design" data-cat="10" data-text="grand aerie partner program partner pricing + activation donation after proof pack; never disparage lee vision.">
+<div class="cap-top"><h3>Grand Aerie partner program</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Partner pricing + activation donation after proof pack; never disparage Lee Vision.</p><div class="price">TBD</div></article><article class="cap" data-status="Design" data-cat="10" data-text="accuracy / channel audit seen-isn&#x27;t-chosen audit: listings, reviews, channels, demographics.">
+<div class="cap-top"><h3>Accuracy / channel audit</h3><span class="pill" style="--pc:#e07a5f">Design</span></div>
+<p>Seen-isn&#x27;t-chosen audit: listings, reviews, channels, demographics.</p><div class="price">TBD</div></article></div></section>
+<div class="foot"><h2>We don't just get you seen. <em>We get you chosen.</em></h2>
+<p>60-Day Pilot $0 · price after pilot in writing · founding rate locked 12 months · cancel anytime</p>
+<p><a href="solutions.html">Solutions wheel →</a> · <a href="why.html">Why one channel isn't enough →</a> · <a href="kiosk.html">Touch kiosk →</a></p></div>
+</div><script>
+let f='All';const q=document.getElementById('q');
+function apply(){const t=q.value.trim().toLowerCase();
+document.querySelectorAll('.cap').forEach(c=>{c.classList.toggle('hidden',!((f==='All'||c.dataset.status===f)&&(!t||c.dataset.text.includes(t))));});
+document.querySelectorAll('.cat').forEach(s=>{s.classList.toggle('hidden',![...s.querySelectorAll('.cap')].some(c=>!c.classList.contains('hidden')));});}
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{f=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));apply();});
+q.oninput=apply;
+</script></body></html>
