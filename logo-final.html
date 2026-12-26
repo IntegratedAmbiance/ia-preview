@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Integrated Ambiance — Final Logo: Soundwave Diner</title>
+<link rel="icon" href="favicon/favicon.svg" type="image/svg+xml">
+<style>
+:root{--ink:#14181f;--panel:#1d232f;--cream:#f7f3ea;--paper:#fff8ea;--gold:#d4af37;--gold2:#f0d27a;--red:#d92b32;--mut:#aeb8c6;--line:#39445a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1100px 600px at 85% -5%,#3a2430 0,transparent 55%),radial-gradient(900px 550px at -10% 12%,#26324a 0,transparent 55%),var(--ink);color:var(--cream);font-family:Inter,system-ui,-apple-system,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px 80px}
+header{padding:52px 0 8px;text-align:center}
+.kicker{letter-spacing:.34em;font-size:.78rem;font-weight:800;color:var(--gold2);text-transform:uppercase}
+h1{font-family:Georgia,'Times New Roman',serif;font-weight:900;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1;margin:14px 0 10px}
+h1 em{color:var(--gold2)}
+.sub{color:var(--mut);font-size:1.1rem;max-width:780px;margin:0 auto;line-height:1.55}.sub b{color:var(--cream)}
+section{margin-top:40px;background:linear-gradient(180deg,#232b3a,#1d232f);border:1px solid var(--line);border-radius:26px;padding:30px}
+h2{font-family:Georgia,serif;font-size:clamp(1.6rem,3.2vw,2.2rem);margin:0 0 6px}
+.note{color:var(--mut);line-height:1.55;margin:0 0 20px}.note b{color:var(--cream)}
+.hero-logo{display:flex;justify-content:center;padding:26px 10px 8px}
+.hero-logo img{width:min(760px,100%);height:auto;filter:drop-shadow(0 18px 40px rgba(0,0,0,.5))}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:820px){.duo{grid-template-columns:1fr}section{padding:22px 16px}}
+.stage{border-radius:18px;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:34px 22px;position:relative}
+.stage img{width:min(440px,100%);height:auto}
+.stage .tag{position:absolute;top:12px;left:16px;font-size:.68rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
+.stage.dark{background:#10131a;border:1px solid #2c3446}.stage.dark .tag{color:var(--mut)}
+.stage.cream{background:var(--paper);border:1px solid #e4d9c2}.stage.cream .tag{color:#33241a}
+.stage.white{background:#fff;border:1px solid #ddd}.stage.white .tag{color:#333}
+.stage.black{background:#0a0a0a;border:1px solid #333}.stage.black .tag{color:#bbb}
+/* preview2 header mock */
+.hmock{border-radius:18px;overflow:hidden;border:1px solid #2c3446;position:relative;background:#0d0f14}
+.hmock .bg{position:absolute;inset:0;background:url(bar-bg-nosign.jpg) center 32%/cover no-repeat;filter:brightness(.85)}
+.hmock .bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,.5),rgba(10,8,6,.12) 45%,rgba(10,8,6,.74))}
+.hmock .in{position:relative;z-index:2;padding:18px 22px 38px}
+.hmock .bar{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.hmock .bar img.logo{width:168px;height:auto;filter:drop-shadow(0 8px 24px rgba(0,0,0,.55))}
+.hmock .links{display:flex;gap:28px}
+.hmock .links a{color:var(--cream);text-decoration:none;font-weight:700;font-size:.95rem;text-shadow:0 2px 10px #000}
+@media(max-width:700px){.hmock .links{display:none}.hmock .bar img.logo{width:138px}.hmock .in{padding:14px 14px 28px}}
+.hmock .hero{margin-top:34px;max-width:600px}
+.hmock .kick{letter-spacing:.3em;font-size:.72rem;font-weight:800;color:var(--gold2);text-transform:uppercase;text-shadow:0 2px 10px #000}
+.hmock h3{font-family:Georgia,serif;font-size:clamp(2rem,5vw,3.4rem);line-height:1.04;margin:10px 0 8px;text-shadow:0 4px 24px rgba(0,0,0,.65)}
+.hmock h3 em{color:var(--gold2)}
+.hmock p{color:var(--gold2);font-style:italic;font-size:1.08rem;margin:0;text-shadow:0 2px 12px #000}
+.sizes{display:flex;align-items:flex-end;gap:26px;flex-wrap:wrap;padding:8px 2px}
+.size{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--mut);font-size:.8rem;font-weight:700}
+.browser{display:flex;align-items:center;gap:8px;background:#2b3242;border-radius:10px 10px 0 0;padding:8px 14px;color:var(--cream);font-size:.86rem}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.file{background:#171d29;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.file b{display:block;margin-bottom:4px}.file span{color:var(--mut);font-size:.9rem;line-height:1.45}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.86em;color:var(--gold2)}
+.swatches{display:flex;gap:12px;flex-wrap:wrap}
+.sw{flex:1 1 150px;border-radius:14px;padding:16px;border:1px solid var(--line)}
+.sw b{display:block}.sw span{font-size:.85rem;opacity:.85}
+footer{color:var(--mut);text-align:center;line-height:1.6;padding:36px 10px 0}
+</style></head><body><div class="wrap">
+<header>
+<div class="kicker">Final logo · Concept 3</div>
+<h1>Soundwave <em>Diner</em></h1>
+<p class="sub">Howard's pick, finalized <b>without the established-date pill</b> — that comes back once there are years behind it. Diner sign panel, slab INTEGRATED, script Ambiance, gold soundwave with play dot.</p>
+<div class="hero-logo"><img src="svg/ia-logo-soundwave-diner-dark.svg" alt="Integrated Ambiance final logo, dark sign"></div>
+</header>
+
+<section>
+<h2>In the preview2 header</h2>
+<p class="note">Dark sign at header size over the cartoon bar — no pill, nothing else changed. <b>Not swapped live yet.</b></p>
+<div class="hmock"><div class="bg"></div><div class="in">
+<div class="bar"><img class="logo" src="svg/ia-logo-soundwave-diner-dark.svg" alt="Integrated Ambiance">
+<div class="links"><a href="#">Work</a><a href="#">The Ambiance Effect</a><a href="#">Pricing</a><a href="#">Start</a></div></div>
+<div class="hero"><div class="kick">Integrated Ambiance</div>
+<h3>Every event, everywhere — <em>with simplicity.</em></h3>
+<p>Screens that Work as Hard as You Do</p></div>
+</div></div>
+</section>
+
+<section>
+<h2>Lockups</h2>
+<p class="note">Lettering is converted to outlines — every SVG renders identically anywhere, no fonts needed. PNGs are transparent outside the sign panel.</p>
+<div class="duo">
+<div class="stage dark"><span class="tag">Dark sign</span><img src="svg/ia-logo-soundwave-diner-dark.svg" alt="Dark sign lockup"></div>
+<div class="stage cream"><span class="tag">Cream sign</span><img src="svg/ia-logo-soundwave-diner-cream.svg" alt="Cream sign lockup"></div>
+<div class="stage white"><span class="tag">Mono black</span><img src="svg/ia-logo-soundwave-diner-mono-black.svg" alt="Mono black lockup"></div>
+<div class="stage black"><span class="tag">Mono white</span><img src="svg/ia-logo-soundwave-diner-mono-white.svg" alt="Mono white lockup"></div>
+</div>
+</section>
+
+<section>
+<h2>App icon &amp; favicon</h2>
+<p class="note">Script A + soundwave. Favicon uses a simplified cut (bigger A, thicker wave, no inner ring) so it survives 16px.</p>
+<div class="sizes">
+<div class="size"><img src="png/ia-icon-dark-512.png" width="128" height="128" alt="App icon dark"><span>App icon · dark</span></div>
+<div class="size"><img src="png/ia-icon-cream-512.png" width="96" height="96" alt="App icon cream"><span>Cream · 96</span></div>
+<div class="size"><img src="favicon/favicon-64.png" width="64" height="64" alt="Favicon 64"><span>64</span></div>
+<div class="size"><img src="favicon/favicon-32.png" width="32" height="32" alt="Favicon 32"><span>32</span></div>
+<div class="size"><img src="favicon/favicon-16.png" width="16" height="16" alt="Favicon 16"><span>16</span></div>
+<div class="size"><div class="browser"><img src="favicon/favicon-16.png" width="16" height="16" alt=""><b>Integrated Ambiance</b> ✕</div><span>Browser tab</span></div>
+</div>
+</section>
+
+<section>
+<h2>Colors</h2>
+<div class="swatches">
+<div class="sw" style="background:#171b24"><b>Sign Dark</b><span>#171B24</span></div>
+<div class="sw" style="background:#fff8ea;color:#33241a"><b>Sign Cream</b><span>#FFF8EA</span></div>
+<div class="sw" style="background:#b3232a"><b>Diner Red</b><span>#B3232A</span></div>
+<div class="sw" style="background:#d4af37;color:#33241a"><b>Marquee Gold</b><span>#D4AF37</span></div>
+<div class="sw" style="background:#f0d27a;color:#33241a"><b>Script Gold</b><span>#F0D27A</span></div>
+</div>
+</section>
+
+<section>
+<h2>Files</h2>
+<div class="files">
+<div class="file"><b>svg/</b><span>Dark, cream, mono-black, mono-white lockups + matching icons. Outlined, font-independent.</span></div>
+<div class="file"><b>png/</b><span>Lockups at 2000px &amp; 1000px wide, icons 1024 &amp; 512. Transparent outside the panel.</span></div>
+<div class="file"><b>favicon/</b><span><code>favicon.svg</code>, <code>favicon.ico</code> (16/32/48), PNGs 16–512, apple-touch 180, android-chrome 192/512, <code>site.webmanifest</code>.</span></div>
+<div class="file"><b>README.md</b><span>Usage, minimum sizes, head snippet, font licenses.</span></div>
+</div>
+</section>
+
+<footer>Final files only — live site, preview2, and theme still carry the previous logo until Howard says swap.</footer>
+</div></body></html>
