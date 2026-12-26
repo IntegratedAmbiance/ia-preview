@@ -58,8 +58,14 @@ input[type=color].field{height:48px;padding:4px}
 .ok{background:#1d3320;border:1px solid #4d8a55;color:#c9f0cd;border-radius:11px;padding:11px 14px;margin-top:12px}
 .flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800;margin-top:10px}.flow .f{background:#2b333f;border-radius:9px;padding:8px 12px}.flow .arr{color:#D4AF37}
 code{color:#ffd970}.hidden{display:none}
+.sched{margin-top:14px;border-top:1px dashed #4a5362;padding-top:12px}.schedgrid{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.schedgrid label{margin-top:0}.schedgrid select,.schedgrid input[type=time]{display:block;margin-top:5px;padding:10px;border-radius:9px;border:1px solid #4a5362;background:#11161d;color:#fff;font-size:15px}
+.daychips{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}.day{padding:8px 11px;border-radius:999px;border:1px solid #4a5362;background:#11161d;color:#d8d0bf;cursor:pointer;font-weight:800}
+.day.on{background:#B3232A;color:#fff;border-color:#B3232A}.livebadge{font-weight:900}.livebadge.on{color:#8fe39a}.livebadge.off{color:#ffb27a}
+.ctab.off{opacity:.55}.csvsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}@media(max-width:900px){.csvsteps{grid-template-columns:1fr}}
+.csvstep{border:1px solid #454e5c;border-radius:14px;padding:16px;background:#171c23}.csvstep b{color:#D4AF37}
 </style></head><body>
-<header><div><h1>IA Menu <span>wizard</span></h1><div class="sub">Integrated Ambiance menu widget for the Ambiance interface · prototype · sample Santiam Eagles menu</div></div><div class="sub">1920×1080 preview · cards rotate by dwell</div></header>
+<header><div><h1>IA Menu <span>wizard</span></h1><div class="sub">Integrated Ambiance menu widget for the Ambiance interface · prototype · sample Santiam Eagles menu</div></div><div class="sub">1920×1080 preview below the controls · cards rotate by dwell + schedule</div></header>
 
 <nav class="steps" id="steps"></nav>
 <div class="wrap">
@@ -68,12 +74,6 @@ code{color:#ffd970}.hidden{display:none}
     <h2>Step 1 — Select a menu type</h2><p class="note">Three types, three variations each. Tap one — the preview below updates live. Selection stays on top so you always see what to do next. Content stays the same when you switch designs.</p>
     <div class="grid3" id="typeGrid"></div>
   </section>
-
-  <div class="stage">
-    <div class="stagebar"><div class="cardtabs" id="cardtabs"></div>
-    <div><button class="act ghost" id="playBtn" onclick="togglePlay()">▶ Play rotation</button><span class="note" id="loopInfo"></span></div></div>
-    <div class="board" id="board"></div>
-  </div>
 
   <!-- STEP 2 -->
   <section class="panel steppage hidden" id="page2">
@@ -92,10 +92,15 @@ code{color:#ffd970}.hidden{display:none}
       <button class="act gold" onclick="exportCSV()">Download current CSV</button>
     </div>
     <div id="src-csv" class="hidden">
-      <p class="note">Standard columns: <code>section,item,price,description,tags,sold_out,image,show_from,show_until</code>. Download the sample, fill it in, upload it back — categories become assignable to cards automatically.</p>
-      <button class="act gold" onclick="sampleCSV()">Download sample CSV</button>
-      <label>Upload menu CSV</label><input class="field" type="file" accept=".csv,text/csv" onchange="importCSV(event)">
+      <p class="note"><b>Starting from scratch?</b> Download the sample CSV, fill it in with Excel / Google Sheets / any spreadsheet tool, then upload it here — that creates your menu content. Categories in the file become assignable to cards below.</p>
+      <div class="csvsteps">
+        <div class="csvstep"><b>1 · Download</b><p class="note">Sample with the standard columns:<br><code>section,item,price,description,tags,sold_out,image,show_from,show_until</code></p><button class="act gold" onclick="sampleCSV()">⬇ Download sample CSV</button></div>
+        <div class="csvstep"><b>2 · Fill it in</b><p class="note">One row per item. <code>section</code> is the category (Appetizers, Bar Food…). Prices like <code>6.50</code>. Set <code>sold_out</code> to <code>true</code> / <code>86</code> when an item is out. Commas in descriptions are fine — spreadsheet tools quote them automatically.</p></div>
+        <div class="csvstep"><b>3 · Upload</b><p class="note">Uploading replaces the current menu items. Then assign each category to a card below and set dwell + schedule.</p><label>Upload menu CSV</label><input class="field" type="file" accept=".csv,text/csv" onchange="importCSV(event)"></div>
+      </div>
       <div id="csvMsg"></div>
+      <p class="note">Don't want a spreadsheet? <button class="act ghost" onclick="document.querySelector('[data-src=manual]').click()">Skip CSV — enter &amp; edit manually instead</button></p>
+      <button class="act gold" onclick="exportCSV()">⬇ Download current menu as CSV</button>
     </div>
     <div id="src-square" class="hidden">
       <p class="note">Uses the <b>existing ScreenTinker Square integration</b> — same connection as the current Menu Board widget. Items, prices, photos and sold-out status sync from Square; manual/CSV stays as override. <b>Prototype:</b> simulated connection.</p>
@@ -114,7 +119,7 @@ code{color:#ffd970}.hidden{display:none}
     </div>
 
     <h3 style="margin-top:26px">Menu cards — what shows, in what order, for how long</h3>
-    <p class="note">Each card is one screen in the rotation. Assign whole categories to a card — tapping a category here moves it off any other card, so a category is never split. Set dwell per card; order cards so the flow reads like a menu: starters → mains → drinks → desserts.</p>
+    <p class="note">Each card is one screen in the rotation. Assign whole categories to a card — tapping a category here moves it off any other card, so a category is never split. Set dwell per card and optionally a schedule (days + times) — e.g. breakfast Mon–Fri 6:00–11:30 AM, brunch Sun 10 AM–3 PM, late night 9 PM–2 AM (crosses midnight). Cards only join the rotation while their schedule is live; “Always” cards play any time. Order cards so the flow reads like a menu: starters → mains → drinks → desserts.</p>
     <div class="flow" id="flow"></div>
     <div id="cardBuilder"></div>
     <button class="act" onclick="addCard()">+ Add card</button>
@@ -123,7 +128,7 @@ code{color:#ffd970}.hidden{display:none}
 
   <!-- STEP 3 -->
   <section class="panel steppage hidden" id="page3">
-    <h2>Step 3 — Customize</h2><p class="note">Images, fonts and colors for the selected design. Changes preview live above.</p>
+    <h2>Step 3 — Customize</h2><p class="note">Images, fonts and colors for the selected design. Changes update the preview below — scroll down to check it.</p>
     <div class="grid3">
       <div><h3>Images / art</h3>
         <label>Hero / featured image (client upload or royalty-free file)</label><input class="field" type="file" accept="image/*" onchange="setImage(event)">
@@ -146,6 +151,13 @@ code{color:#ffd970}.hidden{display:none}
     <button class="act gold" onclick="alert('Prototype: this publishes the menu feed — players re-render automatically.')">Publish menu</button>
   </section>
 
+  <div class="stage" id="previewStage">
+    <h3 style="margin:2px 0 10px;color:#D4AF37;text-transform:uppercase;letter-spacing:.12em;font-size:13px">Preview — scroll down to see it · controls stay on top</h3>
+    <div class="stagebar"><div class="cardtabs" id="cardtabs"></div>
+    <div><button class="act ghost" id="playBtn" onclick="togglePlay()">▶ Play rotation</button><span class="note" id="loopInfo"></span></div></div>
+    <div class="board" id="board"></div>
+  </div>
+
   <div class="navrow"><button class="act ghost" id="backBtn" onclick="go(step-1)">← Back</button>
   <button class="act" id="nextBtn" onclick="go(step+1)">Next →</button></div>
 </div>
@@ -162,8 +174,21 @@ let items=[
 ['Snacks & Desserts','Chip Bags',1,'',''],['Snacks & Desserts','Nuts',1,'',''],['Snacks & Desserts','Pie Slice',4,'Ask for today\'s pie','featured']
 ].map(a=>({section:a[0],item:a[1],price:a[2],description:a[3],tags:a[4],sold_out:!!a[5]}));
 let cards=[
- {name:'Card 1 · Starters & Mains',dwell:14,cats:['Appetizers','Bar Food']},
- {name:'Card 2 · Drinks & Sweets',dwell:10,cats:['Drinks','Snacks & Desserts']}];
+ {name:'Card 1 · Starters & Mains',dwell:14,cats:['Appetizers','Bar Food'],sched:{mode:'always',days:[1,2,3,4,5,6,0],start:'06:00',end:'11:30'}},
+ {name:'Card 2 · Drinks & Sweets',dwell:10,cats:['Drinks','Snacks & Desserts'],sched:{mode:'always',days:[1,2,3,4,5,6,0],start:'21:00',end:'02:00'}}];
+const DAYS=[[1,'Mon'],[2,'Tue'],[3,'Wed'],[4,'Thu'],[5,'Fri'],[6,'Sat'],[0,'Sun']];
+const SCHED_PRESETS={always:{label:'Always (no schedule)'},breakfast:{label:'Breakfast · Mon–Fri 6:00–11:30 AM',days:[1,2,3,4,5],start:'06:00',end:'11:30'},brunch:{label:'Brunch · Sun 10:00 AM–3:00 PM',days:[0],start:'10:00',end:'15:00'},latenight:{label:'Late night · daily 9:00 PM–2:00 AM',days:[1,2,3,4,5,6,0],start:'21:00',end:'02:00'},custom:{label:'Custom days & times'}};
+function fmtTime(t){let[h,m]=String(t||'00:00').split(':').map(Number);let ap=h>=12?'PM':'AM';h=h%12||12;return h+(m?':'+String(m).padStart(2,'0'):'')+' '+ap}
+function schedSummary(c){let sc=c.sched||{mode:'always'};if(sc.mode==='always')return 'Always';let d=DAYS.filter(x=>sc.days.includes(x[0])).map(x=>x[1]).join(' ')||'no days';return d+' '+fmtTime(sc.start)+'–'+fmtTime(sc.end)+(sc.end<=sc.start?' (crosses midnight)':'')}
+function mins(t){let[h,m]=String(t||'00:00').split(':').map(Number);return h*60+(m||0)}
+function isLive(c,now=new Date()){let sc=c.sched||{mode:'always'};if(sc.mode==='always')return true;if(!sc.days.length)return false;let day=now.getDay(),t=now.getHours()*60+now.getMinutes(),a=mins(sc.start),b=mins(sc.end);
+if(a===b)return sc.days.includes(day);
+if(b>a)return sc.days.includes(day)&&t>=a&&t<b;
+/* crosses midnight: evening of a selected day, or early morning after a selected day */
+return (sc.days.includes(day)&&t>=a)||(sc.days.includes((day+6)%7)&&t<b)}
+function setPreset(i,v){let c=cards[i];c.sched??={mode:'always',days:[1,2,3,4,5,6,0],start:'06:00',end:'11:30'};
+if(v==='always')c.sched.mode='always';else{c.sched.mode=v;if(SCHED_PRESETS[v].days){c.sched.days=[...SCHED_PRESETS[v].days];c.sched.start=SCHED_PRESETS[v].start;c.sched.end=SCHED_PRESETS[v].end}}render()}
+function toggleDay(i,d){let sc=cards[i].sched;sc.days=sc.days.includes(d)?sc.days.filter(x=>x!==d):[...sc.days,d];if(sc.mode!=='always')sc.mode='custom';render()}
 const TYPES=[['Vector art / icons','Line icons & graphics, no photos needed',[['v1','V1 Chalkboard Icons','Black chalk, cream line art','#171512','#f3ead8'],['v2','V2 Kraft Diner','Kraft, slab + script feel','#c9a876','#21180f'],['v3','V3 Pop Blocks','Yellow/red, bold icons','#f5c518','#17130a']]],
 ['Editable photo','Swap in client or royalty-free photos',[['p1','P1 Hero Left','Big editable photo + list','#222','#fff'],['p2','P2 Photo Cards','Featured item cards','#fff','#191919'],['p3','P3 Full-Bleed Sheet','Photo backdrop + menu sheet','#f7f3ea','#1d1a14']]],
 ['Clean-simple','Type only, maximum readability',[['c1','C1 White Minimal','Bright, lots of air','#ffffff','#191919'],['c2','C2 Dark Simple','Dark columns, gold heads','#191d23','#f7f3ea'],['c3','C3 Cream Editorial','Serif, printed-menu feel','#f7f3ea','#241d14']]]];
@@ -204,13 +229,13 @@ else if(cur==='p2'){let f=list.filter(i=>i.tags.includes('featured')).concat(lis
 else if(cur==='p3')h=`${photo('Full-bleed food photo','fullphoto')}<div class="board-inner"><div class="sheet">${head()}${cols(list)}${foot()}</div></div>`;
 else h=`<div class="board-inner">${head()}${cols(list)}${foot()}</div>`;
 b.innerHTML=h;
-document.getElementById('cardtabs').innerHTML=cards.map((c,i)=>`<button class="ctab ${i===cardIdx?'on':''}" onclick="cardIdx=${i};stopPlay();render()">${esc(c.name)} <small>${c.dwell}s</small></button>`).join('');
-document.getElementById('loopInfo').textContent=`Loop: ${cards.reduce((a,c)=>a+ +c.dwell,0)}s · ${cards.length} cards`}
+document.getElementById('cardtabs').innerHTML=cards.map((c,i)=>`<button class="ctab ${i===cardIdx?'on':''} ${isLive(c)?'':'off'}" title="${esc(schedSummary(c))}" onclick="cardIdx=${i};stopPlay();render()">${esc(c.name)} <small>${c.dwell}s · ${isLive(c)?'● live now':'○ '+esc(schedSummary(c))}</small></button>`).join('');
+let live=cards.filter(c=>isLive(c));document.getElementById('loopInfo').textContent=`Live now: ${live.length}/${cards.length} cards · ${live.reduce((a,c)=>a+ +c.dwell,0)}s loop`}
 /* rotation */
 function togglePlay(){playing?stopPlay():startPlay()}
-function startPlay(){playing=true;playBtn.textContent='⏸ Pause rotation';schedule()}
+function startPlay(){let live=cards.map((c,i)=>i).filter(i=>isLive(cards[i]));if(!live.length){alert('No cards are live right now under their schedules — nothing to rotate. Preview any card manually from its tab.');return}if(!live.includes(cardIdx))cardIdx=live[0];playing=true;playBtn.textContent='⏸ Pause rotation';render();schedule()}
 function stopPlay(){playing=false;clearTimeout(playTimer);playBtn.textContent='▶ Play rotation'}
-function schedule(){clearTimeout(playTimer);playTimer=setTimeout(()=>{if(!playing)return;cardIdx=(cardIdx+1)%cards.length;render();schedule()},(cards[cardIdx]?.dwell||10)*1000)}
+function schedule(){clearTimeout(playTimer);playTimer=setTimeout(()=>{if(!playing)return;let live=cards.map((c,i)=>i).filter(i=>isLive(cards[i]));if(!live.length){stopPlay();alert('No cards are live right now under their schedules — nothing to rotate. Preview any card manually from its tab.');return}let nxt=live.find(i=>i>cardIdx);cardIdx=nxt??live[0];render();schedule()},(cards[cardIdx]?.dwell||10)*1000)}
 /* step 2 editor */
 function renderEditor(){document.getElementById('editor').innerHTML=items.map((i,n)=>`<tr>
 <td><input value="${esc(i.section)}" onchange="items[${n}].section=this.value;render()"></td>
@@ -222,19 +247,26 @@ function renderEditor(){document.getElementById('editor').innerHTML=items.map((i
 <td><button class="del" title="Remove" onclick="items.splice(${n},1);render()">×</button></td></tr>`).join('')}
 function addItem(){items.push({section:cats()[0]||'Menu',item:'New Item',price:0,description:'',tags:'',sold_out:false});render()}
 /* card builder */
-function renderCards(){document.getElementById('flow').innerHTML=cards.map((c,i)=>`${i?'<span class="arr">→</span>':''}<span class="f">${esc(c.name)} · ${c.dwell}s</span>`).join('')+`<span class="arr">↺</span><span class="note">total loop ${cards.reduce((a,c)=>a+ +c.dwell,0)}s</span>`;
+function renderCards(){document.getElementById('flow').innerHTML=cards.map((c,i)=>`${i?'<span class="arr">→</span>':''}<span class="f">${esc(c.name)} · ${c.dwell}s</span>`).join('')+`<span class="arr">↺</span><span class="note">live-now loop ${cards.filter(c=>isLive(c)).reduce((a,c)=>a+ +c.dwell,0)}s</span>`;
 document.getElementById('cardBuilder').innerHTML=cards.map((c,i)=>{let n=cardItems(c).length;return `<div class="cardrow">
 <div class="cardhead"><b style="color:#D4AF37">CARD ${i+1}</b><input type="text" value="${esc(c.name)}" onchange="cards[${i}].name=this.value;render()">
 <label class="dwell" style="margin:0">Dwell <input type="number" min="4" max="60" value="${c.dwell}" onchange="cards[${i}].dwell=Math.max(4,+this.value||10);render()"> sec</label>
 <button class="act ghost" onclick="moveCard(${i},-1)" ${i===0?'disabled':''}>↑</button><button class="act ghost" onclick="moveCard(${i},1)" ${i===cards.length-1?'disabled':''}>↓</button>
-<button class="act ghost" onclick="cardIdx=${i};render();window.scrollTo({top:0,behavior:'smooth'})">Preview</button>
+<button class="act ghost" onclick="cardIdx=${i};render();document.getElementById('previewStage').scrollIntoView({behavior:'smooth'})">Preview ↓</button>
 ${cards.length>1?`<button class="del" title="Delete card" onclick="delCard(${i})">×</button>`:''}</div>
 <div class="chips">${cats().map(cat=>`<button class="chip ${c.cats.includes(cat)?'on':''}" onclick="toggleCat(${i},'${esc(cat).replace(/'/g,"\\'")}')">${esc(cat)} <small>${items.filter(x=>x.section===cat).length} items</small></button>`).join('')}</div>
+<div class="sched"><div class="schedgrid">
+<label>Schedule<select onchange="setPreset(${i},this.value)">${Object.entries(SCHED_PRESETS).map(([k,v])=>`<option value="${k}" ${(c.sched?.mode||'always')===k?'selected':''}>${v.label}</option>`).join('')}</select></label>
+${(c.sched?.mode||'always')!=='always'?`<label>Plays on<span class="daychips">${DAYS.map(([d,l])=>`<button class="day ${c.sched.days.includes(d)?'on':''}" onclick="toggleDay(${i},${d})">${l}</button>`).join('')}</span></label>
+<label>From<input type="time" value="${c.sched.start}" onchange="cards[${i}].sched.start=this.value;cards[${i}].sched.mode='custom';render()"></label>
+<label>Until<input type="time" value="${c.sched.end}" onchange="cards[${i}].sched.end=this.value;cards[${i}].sched.mode='custom';render()"></label>`:''}
+<span class="livebadge ${isLive(c)?'on':'off'}">${isLive(c)?'● Live now':'○ Not live now'} · ${esc(schedSummary(c))}</span>
+</div>${(c.sched?.mode||'always')!=='always'&&c.sched.end<=c.sched.start?'<p class="note" style="margin:8px 0 0">End is before start, so this runs past midnight into the next morning (e.g. Fri 9 PM–2 AM covers early Saturday).</p>':''}</div>
 <p class="note" style="margin:9px 0 0">${n} items on this card${n>14?' — ⚠ crowded at 1080p, consider splitting categories onto another card':n===0?' — ⚠ empty card will show a blank screen':''}</p></div>`}).join('');
 let un=cats().filter(cat=>!cards.some(c=>c.cats.includes(cat)));
 document.getElementById('cardMsg').innerHTML=un.length?`<div class="warn">⚠ Not on any card (won't show): <b>${un.map(esc).join(', ')}</b> — tap the category on a card above to assign it.</div>`:`<div class="ok">✓ Every category is on exactly one card — nothing split, nothing hidden.</div>`}
 function toggleCat(i,cat){let c=cards[i];if(c.cats.includes(cat))c.cats=c.cats.filter(x=>x!==cat);else{cards.forEach(o=>o.cats=o.cats.filter(x=>x!==cat));c.cats.push(cat)}render()}
-function addCard(){cards.push({name:'Card '+(cards.length+1),dwell:10,cats:[]});render()}
+function addCard(){cards.push({name:'Card '+(cards.length+1),dwell:10,cats:[],sched:{mode:'always',days:[1,2,3,4,5,6,0],start:'06:00',end:'11:30'}});render()}
 function delCard(i){cards.splice(i,1);cardIdx=Math.min(cardIdx,cards.length-1);render()}
 function moveCard(i,d){[cards[i],cards[i+d]]=[cards[i+d],cards[i]];cardIdx=i+d;render()}
 /* csv / pos / image */
@@ -242,15 +274,24 @@ function csvCell(v){v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'
 function csvText(list){return 'section,item,price,description,tags,sold_out,image,show_from,show_until\n'+list.map(i=>[i.section,i.item,Number(i.price).toFixed(2),i.description,i.tags,i.sold_out,i.image||'',i.show_from||'',i.show_until||''].map(csvCell).join(',')).join('\n')}
 function download(name,text){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=name;a.click()}
 function exportCSV(){download('menu.csv',csvText(items))}
-function sampleCSV(){download('sample-menu.csv',csvText(items.slice(0,6)))}
+function sampleCSV(){download('sample-menu.csv',csvText([
+{section:'Appetizers',item:'Cheese Curds',price:6,description:'Served with ranch, marinara',tags:'',sold_out:false},
+{section:'Appetizers',item:'Onion Rings',price:6,description:'',tags:'',sold_out:true},
+{section:'Bar Food',item:'Burger',price:5.5,description:'Classic lodge burger, add fries',tags:'featured',sold_out:false},
+{section:'Bar Food',item:'Steak Fingers',price:12,description:'House favorite',tags:'featured',sold_out:false},
+{section:'Drinks',item:'Draft Beer',price:4,description:'Rotating taps',tags:'',sold_out:false},
+{section:'Drinks',item:'Coffee',price:1.5,description:'',tags:'',sold_out:false},
+{section:'Snacks & Desserts',item:'Pie Slice',price:4,description:"Ask for today's pie",tags:'featured',sold_out:false}]))}
 function parseCSV(t){t=t.replace(/^\uFEFF/,'');let rows=[],row=[],cell='',q=false;for(let i=0;i<t.length;i++){let c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){cell+='"';i++}else q=false}else cell+=c}else if(c=='"')q=true;else if(c==','){row.push(cell);cell=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(cell);cell='';rows.push(row);row=[]}else cell+=c}if(cell!==''||row.length){row.push(cell);rows.push(row)}rows=rows.filter(r=>r.some(c=>c.trim()));let heads=(rows.shift()||[]).map(h=>h.trim().toLowerCase());return rows.map(c=>{let o={};heads.forEach((h,i)=>o[h]=(c[i]||'').trim());return{section:o.section||'Menu',item:o.item||'',price:parseFloat(String(o.price||'').replace(/[$,]/g,''))||0,description:o.description||'',tags:o.tags||'',sold_out:/^(true|yes|1|sold.?out|86)$/i.test(o.sold_out||''),image:o.image||'',show_from:o.show_from||'',show_until:o.show_until||''}}).filter(i=>i.item)}
-function importCSV(e){let f=e.target.files[0];if(!f)return;f.text().then(t=>{items=parseCSV(t);csvMsg.innerHTML=`<div class="ok">✓ Imported ${items.length} items, ${cats().length} categories. Assign categories to cards below.</div>`;render()})}
+function importCSV(e){let f=e.target.files[0];if(!f)return;f.text().then(t=>{let parsed=parseCSV(t);if(!parsed.length){csvMsg.innerHTML='<div class="warn">⚠ No menu items found in that file — check it has the sample columns (section,item,price,…) and at least one item row. Your current menu was not changed.</div>';return}items=parsed;let un=cats().filter(cat=>!cards.some(c=>c.cats.includes(cat)));csvMsg.innerHTML=`<div class="ok">✓ Menu created from CSV: ${items.length} items, ${cats().length} categories (${cats().map(esc).join(', ')}). ${un.length?'Assign the new categories to cards below — unassigned categories won\'t show.':'All categories are already on cards.'} Preview is below the controls.</div>`;render()}).catch(()=>{csvMsg.innerHTML='<div class="warn">⚠ Could not read that file. Try downloading the sample, filling it in, and uploading it again.</div>'});e.target.value=''}
 function connectPOS(name,msgId){let m=document.getElementById(msgId);m.innerHTML=`<div class="warn">Connecting to ${name}… (simulated)</div>`;setTimeout(()=>{m.innerHTML=`<div class="ok">✓ ${name} connected (simulated). ${items.length} items synced just now — prices & 86 / sold-out status will stay current. Assign categories to cards below.</div>`;render()},700)}
 function setImage(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{hero=r.result;render()};r.readAsDataURL(f)}
 function render(){if(cardIdx>=cards.length)cardIdx=0;renderSteps();renderTypes();renderBoard();renderEditor();renderCards();
-document.getElementById('publishSummary').innerHTML=`Ready: <b>${cur.toUpperCase()}</b> design · ${items.length} items · ${cards.length} cards · ${cards.reduce((a,c)=>a+ +c.dwell,0)}s loop (${cards.map(c=>esc(c.name)+' '+c.dwell+'s').join(' → ')})`}
+document.getElementById('publishSummary').innerHTML=`Ready: <b>${cur.toUpperCase()}</b> design · ${items.length} items · ${cards.length} cards · ${cards.reduce((a,c)=>a+ +c.dwell,0)}s loop (${cards.map(c=>esc(c.name)+' '+c.dwell+'s · '+esc(schedSummary(c))).join(' → ')})`}
 const q=new URLSearchParams(location.search);if(q.get('v')&&DEFAULTS[q.get('v')]){cur=q.get('v');custom={...DEFAULTS[cur],font:custom.font};syncPickers()}
 if(q.get('step'))step=Math.min(3,Math.max(1,+q.get('step')||1));
 [1,2,3].forEach(i=>document.getElementById('page'+i).classList.toggle('hidden',i!==step));
+if(q.get('sched'))q.get('sched').split(',').forEach((v,i)=>{if(cards[i]&&SCHED_PRESETS[v]&&v!=='always'){cards[i].sched={mode:v,days:[...SCHED_PRESETS[v].days],start:SCHED_PRESETS[v].start,end:SCHED_PRESETS[v].end}}});
 render();
+if(q.get('src')){let b=document.querySelector('[data-src="'+q.get('src')+'"]');if(b)b.click()}
 </script></body></html>
