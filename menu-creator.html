@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IA Menu Creator — workflow prototype</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#F7F3EA;color:#14181F}
+.wrap{display:flex;min-height:100vh}aside{width:230px;background:#FFFDF8;border-right:3px solid #D4AF37;padding:18px 14px}
+.logo{font-family:Georgia,serif;font-style:italic;font-size:24px;color:#B3232A;margin-bottom:4px}.sub{font-size:12px;color:#666;margin-bottom:18px}
+.grp{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8a6d1f;margin:16px 6px 6px}
+nav a{display:block;padding:9px 10px;border-radius:999px;color:#2B333F;text-decoration:none;font-size:14px}
+nav a.on{background:#D4AF37;color:#14181F;font-weight:700}nav a:hover{background:#f1e6c8}
+main{flex:1;padding:26px;max-width:980px}h1{margin:0 0 6px}.hint{color:#555;margin-bottom:18px}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.steps span{background:#fff;border:1px solid #ddd;border-radius:999px;padding:7px 12px;font-size:13px}
+.steps b{color:#B3232A}.card{background:#fff;border:1px solid #e3dccb;border-radius:14px;padding:18px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+button{background:#B3232A;color:#fff;border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer}
+button.ghost{background:#fff;color:#B3232A;border:2px solid #B3232A}label{font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px;border-bottom:1px solid #eee;text-align:left}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2e9e4f}.warn{color:#b3261e;font-size:13px}
+#log{white-space:pre-line;background:#14181F;color:#F7F3EA;border-radius:10px;padding:14px;font-size:13px;display:none}
+@media(max-width:700px){aside{display:none}}
+</style></head><body><div class="wrap">
+<aside><div class="logo">Integrated Ambiance</div><div class="sub">Santiam Eagles #3384</div>
+<div class="grp">Create</div><nav><a href="#">Playlists</a><a href="#" class="on">🍽 Menu Creator</a><a href="#">Templates</a></nav>
+<div class="grp">Publish</div><nav><a href="#">Screens</a><a href="#">Schedule</a></nav>
+<div class="grp">Add-ons</div><nav><a href="#">Ambiance Ads</a><a href="#">Menu Creator settings</a></nav></aside>
+<main><h1>Menu Creator</h1><p class="hint">Prototype of Howard's workflow: create menus → choose screens &amp; schedule → publish. Wizard (design/content/customize) is the existing menu-boards wizard, opened from “New menu”.</p>
+<div class="steps"><span><b>1</b> Create menu</span><span><b>2</b> Menu Creator in nav</span><span><b>3</b> Wizard: 1+ menus</span><span><b>4</b> Screens + schedule</span><span><b>5</b> Publish</span></div>
+
+<div class="card"><div class="row"><h2>Your menus</h2><button onclick="alert('Opens wizard: Step 1 type → Step 2 content (manual/CSV/Square/Shopify/Shift4-Dine) → Step 3 customize')">+ New menu</button></div>
+<table><tr><th></th><th>Menu</th><th>Design</th><th>Schedule</th><th>Status</th></tr>
+<tr><td><input type="checkbox" class="menu" value="Breakfast" checked></td><td><b>Breakfast</b></td><td>Clean · Cream Editorial</td><td>Mon–Fri 6:00–11:30 AM</td><td>Draft v3</td></tr>
+<tr><td><input type="checkbox" class="menu" value="Lunch &amp; Dinner" checked></td><td><b>Lunch &amp; Dinner</b></td><td>Vector · Chalkboard</td><td>Daily 11:30 AM–9 PM</td><td>Published v2</td></tr>
+<tr><td><input type="checkbox" class="menu" value="Late Night"></td><td><b>Late Night</b></td><td>Photo · Hero Left</td><td>Daily 9 PM–2 AM</td><td>Draft v1</td></tr>
+<tr><td><input type="checkbox" class="menu" value="Sunday Brunch"></td><td><b>Sunday Brunch</b></td><td>Clean · White Minimal</td><td>Sun 10 AM–3 PM</td><td>Draft v1</td></tr></table></div>
+
+<div class="card"><h2>Where should they play?</h2>
+<table><tr><th></th><th>Screen</th><th>Location</th><th>Now showing</th></tr>
+<tr><td><input type="checkbox" class="scr" value="Bar TV" checked></td><td><span class="dot"></span> <b>Bar TV</b></td><td>Bar</td><td>Events loop</td></tr>
+<tr><td><input type="checkbox" class="scr" value="Dining TV" checked></td><td><span class="dot"></span> <b>Dining TV</b></td><td>Dining room</td><td>Kitchen Menu</td></tr>
+<tr><td><input type="checkbox" class="scr" value="Lobby TV"></td><td><span class="dot"></span> <b>Lobby TV</b></td><td>Entrance</td><td>Welcome</td></tr></table>
+<p class="warn" id="conflict"></p></div>
+
+<div class="card"><div class="row"><div><h2>Publish</h2><p class="hint" style="margin:0">Draft edits never touch screens until you publish. Rollback keeps the previous version.</p></div>
+<button onclick="publish()">Publish selected</button></div><p></p><div id="log"></div></div>
+</main></div>
+<script>
+function vals(c){return[...document.querySelectorAll(c+':checked')].map(x=>x.value)}
+function publish(){const m=vals('.menu'),s=vals('.scr'),log=document.getElementById('log');
+ if(!m.length||!s.length){log.style.display='block';log.textContent='Pick at least one menu and one screen.';return}
+ log.style.display='block';
+ log.textContent='Published:\n'+m.map(x=>'• '+x+' → '+s.join(', ')).join('\n')+
+ '\nScreens update within one feed refresh (≤5 min). Previous version kept for rollback.'}
+document.querySelectorAll('.menu').forEach(c=>c.onchange=()=>{
+ const m=vals('.menu');document.getElementById('conflict').textContent=
+ (m.includes('Breakfast')&&m.includes('Sunday Brunch'))?'Note: Breakfast and Sunday Brunch overlap Sunday morning — Brunch wins by priority on Sundays.':''});
+</script></body></html>
