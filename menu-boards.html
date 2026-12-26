@@ -2,9 +2,9 @@
 <title>IA Menu — Wizard Prototype</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#14181F;color:#F7F3EA}
-header{padding:20px 28px 6px;display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px}
+header{padding:14px 28px 2px;display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px}
 h1{margin:0;font-size:32px}h1 span{color:#D4AF37}.sub{color:#c9c2b4;margin-top:5px}
-.steps{display:flex;gap:10px;padding:16px 28px;flex-wrap:wrap}
+.steps{display:flex;gap:10px;padding:10px 28px;flex-wrap:wrap}
 .step{flex:1;min-width:210px;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid #454e5c;background:#1b212a;color:#fff;cursor:pointer}
 .step b{font-size:17px}.step small{display:block;color:#bdb5a4;margin-top:3px}.step .n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:#39414d;align-items:center;justify-content:center;font-weight:900;margin-right:8px}
 .step.on{border-color:#D4AF37;background:#332d1d}.step.on .n{background:#B3232A}.step.done .n{background:#D4AF37;color:#17130a}
@@ -32,6 +32,7 @@ h1{margin:0;font-size:32px}h1 span{color:#D4AF37}.sub{color:#c9c2b4;margin-top:5
 .sheet{position:relative;margin-left:auto;width:56%;background:#fffdf7;color:#1d1a14;border-radius:16px;padding:1.1em 1.3em;height:100%;overflow:hidden}
 .fullphoto{position:absolute;inset:0;border-radius:0}
 .panel{background:#20262f;border:1px solid #39414d;border-radius:16px;padding:18px;margin-top:20px}
+#page1{margin-top:2px}.stage{margin-top:20px}
 .panel h2{margin:0 0 6px;font-size:22px}.panel h3{margin:4px 0 10px;color:#D4AF37;text-transform:uppercase;letter-spacing:.12em;font-size:13px}
 .note{color:#c9c2b4;line-height:1.55}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:1000px){.grid3{grid-template-columns:1fr}}
 .typecard{border:1px solid #454e5c;border-radius:16px;padding:14px;background:#171c23}
@@ -62,17 +63,17 @@ code{color:#ffd970}.hidden{display:none}
 
 <nav class="steps" id="steps"></nav>
 <div class="wrap">
+  <!-- STEP 1 -->
+  <section class="panel steppage" id="page1">
+    <h2>Step 1 — Select a menu type</h2><p class="note">Three types, three variations each. Tap one — the preview below updates live. Selection stays on top so you always see what to do next. Content stays the same when you switch designs.</p>
+    <div class="grid3" id="typeGrid"></div>
+  </section>
+
   <div class="stage">
     <div class="stagebar"><div class="cardtabs" id="cardtabs"></div>
     <div><button class="act ghost" id="playBtn" onclick="togglePlay()">▶ Play rotation</button><span class="note" id="loopInfo"></span></div></div>
     <div class="board" id="board"></div>
   </div>
-
-  <!-- STEP 1 -->
-  <section class="panel steppage" id="page1">
-    <h2>Step 1 — Select a menu type</h2><p class="note">Three types, three variations each. Tap one — the preview above updates live. Content stays the same when you switch designs.</p>
-    <div class="grid3" id="typeGrid"></div>
-  </section>
 
   <!-- STEP 2 -->
   <section class="panel steppage hidden" id="page2">
@@ -80,7 +81,9 @@ code{color:#ffd970}.hidden{display:none}
     <div class="tabs">
       <button class="tab on" data-src="manual" onclick="srcTab(this)">✏️ Create manually</button>
       <button class="tab" data-src="csv" onclick="srcTab(this)">⬆ Upload CSV</button>
-      <button class="tab" data-src="pos" onclick="srcTab(this)">🔌 Connect POS</button>
+      <button class="tab" data-src="square" onclick="srcTab(this)">Menu from Square</button>
+      <button class="tab" data-src="shopify" onclick="srcTab(this)">Menu from Shopify</button>
+      <button class="tab" data-src="shift4" onclick="srcTab(this)">Menu from Shift4-Dine</button>
     </div>
     <div id="src-manual">
       <p class="note">Full-width editor — every field readable. Category decides which card an item appears on (card builder below); a category never splits across cards.</p>
@@ -94,10 +97,20 @@ code{color:#ffd970}.hidden{display:none}
       <label>Upload menu CSV</label><input class="field" type="file" accept=".csv,text/csv" onchange="importCSV(event)">
       <div id="csvMsg"></div>
     </div>
-    <div id="src-pos" class="hidden">
-      <p class="note">Connect the point-of-sale and the menu fills itself: items, prices and 86 status sync from the register. CSV/manual stays as override. <b>Prototype:</b> simulated Shift4 connection.</p>
-      <button class="act gold" onclick="connectPOS()">Connect Shift4 (simulated)</button>
-      <div id="posMsg"></div>
+    <div id="src-square" class="hidden">
+      <p class="note">Uses the <b>existing ScreenTinker Square integration</b> — same connection as the current Menu Board widget. Items, prices, photos and sold-out status sync from Square; manual/CSV stays as override. <b>Prototype:</b> simulated connection.</p>
+      <button class="act gold" onclick="connectPOS('Square','squareMsg')">Menu from Square</button>
+      <div id="squareMsg"></div>
+    </div>
+    <div id="src-shopify" class="hidden">
+      <p class="note">Uses the <b>existing ScreenTinker Shopify integration</b> — same connection as the current Menu Board widget. Products, prices, photos and availability sync from Shopify; manual/CSV stays as override. <b>Prototype:</b> simulated connection.</p>
+      <button class="act gold" onclick="connectPOS('Shopify','shopifyMsg')">Menu from Shopify</button>
+      <div id="shopifyMsg"></div>
+    </div>
+    <div id="src-shift4" class="hidden">
+      <p class="note"><b>New integration: Shift4-Dine.</b> Connect the register and the menu fills itself: items, prices and 86 status sync from Shift4-Dine. CSV/manual stays as override. <b>Prototype:</b> simulated connection.</p>
+      <button class="act gold" onclick="connectPOS('Shift4-Dine','shift4Msg')">Menu from Shift4-Dine</button>
+      <div id="shift4Msg"></div>
     </div>
 
     <h3 style="margin-top:26px">Menu cards — what shows, in what order, for how long</h3>
@@ -163,13 +176,13 @@ const money=n=>'$'+Number(n||0).toFixed(2).replace(/\.00$/,'');
 const cats=()=>[...new Set(items.map(i=>i.section))];
 const cardItems=c=>items.filter(i=>c.cats.includes(i.section));
 /* wizard */
-const STEPDEF=[[1,'Select menu type','Vector · Photo · Clean-simple'],[2,'Menu content & cards','Create / upload / connect POS'],[3,'Customize','Images · fonts · colors']];
+const STEPDEF=[[1,'Select menu type','Vector · Photo · Clean-simple'],[2,'Menu content & cards','Manual · CSV · Square · Shopify · Shift4-Dine'],[3,'Customize','Images · fonts · colors']];
 function renderSteps(){document.getElementById('steps').innerHTML=STEPDEF.map(s=>`<button class="step ${step===s[0]?'on':step>s[0]?'done':''}" onclick="go(${s[0]})"><span class="n">${step>s[0]?'✓':s[0]}</span><b>${s[1]}</b><small>${s[2]}</small></button>`).join('');
 document.getElementById('backBtn').style.visibility=step===1?'hidden':'visible';
 document.getElementById('nextBtn').textContent=step===3?'✓ Review & publish above':'Next: '+STEPDEF[step][1]+' →';
 document.getElementById('nextBtn').style.visibility=step===3?'hidden':'visible'}
 function go(n){step=Math.min(3,Math.max(1,n));[1,2,3].forEach(i=>document.getElementById('page'+i).classList.toggle('hidden',i!==step));renderSteps();render();window.scrollTo({top:0,behavior:'smooth'})}
-function srcTab(b){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===b));['manual','csv','pos'].forEach(s=>document.getElementById('src-'+s).classList.toggle('hidden',s!==b.dataset.src))}
+function srcTab(b){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===b));['manual','csv','square','shopify','shift4'].forEach(s=>document.getElementById('src-'+s).classList.toggle('hidden',s!==b.dataset.src))}
 /* step 1 */
 function renderTypes(){document.getElementById('typeGrid').innerHTML=TYPES.map(t=>`<div class="typecard"><h3>${t[0]}</h3><p class="note">${t[1]}</p>${t[2].map(v=>`<button class="var ${cur===v[0]?'on':''}" onclick="pick('${v[0]}')"><div class="mini" style="background:${v[3]};color:${v[4]}">${esc(document.getElementById('venue').value)}<br><span style="font-size:17px">${esc(document.getElementById('headline').value)}</span><br>Appetizers · Bar Food · Drinks</div><b>${v[1]}</b><small>${v[2]}</small></button>`).join('')}</div>`).join('')}
 function pick(v){cur=v;custom={...DEFAULTS[v],font:custom.font};syncPickers();render()}
@@ -225,13 +238,14 @@ function addCard(){cards.push({name:'Card '+(cards.length+1),dwell:10,cats:[]});
 function delCard(i){cards.splice(i,1);cardIdx=Math.min(cardIdx,cards.length-1);render()}
 function moveCard(i,d){[cards[i],cards[i+d]]=[cards[i+d],cards[i]];cardIdx=i+d;render()}
 /* csv / pos / image */
-function csvText(list){return 'section,item,price,description,tags,sold_out,image,show_from,show_until\n'+list.map(i=>[i.section,i.item,Number(i.price).toFixed(2),i.description,i.tags,i.sold_out,'','',''].join(',')).join('\n')}
+function csvCell(v){v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function csvText(list){return 'section,item,price,description,tags,sold_out,image,show_from,show_until\n'+list.map(i=>[i.section,i.item,Number(i.price).toFixed(2),i.description,i.tags,i.sold_out,i.image||'',i.show_from||'',i.show_until||''].map(csvCell).join(',')).join('\n')}
 function download(name,text){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=name;a.click()}
 function exportCSV(){download('menu.csv',csvText(items))}
 function sampleCSV(){download('sample-menu.csv',csvText(items.slice(0,6)))}
-function parseCSV(t){let lines=t.trim().split(/\r?\n/),heads=lines.shift().split(',').map(s=>s.trim());return lines.filter(Boolean).map(l=>{let c=l.split(',');let o={};heads.forEach((h,i)=>o[h]=(c[i]||'').trim());return{section:o.section||'Menu',item:o.item||'',price:o.price||0,description:o.description||'',tags:o.tags||'',sold_out:/true|yes|1/i.test(o.sold_out||'')}}).filter(i=>i.item)}
+function parseCSV(t){t=t.replace(/^\uFEFF/,'');let rows=[],row=[],cell='',q=false;for(let i=0;i<t.length;i++){let c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){cell+='"';i++}else q=false}else cell+=c}else if(c=='"')q=true;else if(c==','){row.push(cell);cell=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(cell);cell='';rows.push(row);row=[]}else cell+=c}if(cell!==''||row.length){row.push(cell);rows.push(row)}rows=rows.filter(r=>r.some(c=>c.trim()));let heads=(rows.shift()||[]).map(h=>h.trim().toLowerCase());return rows.map(c=>{let o={};heads.forEach((h,i)=>o[h]=(c[i]||'').trim());return{section:o.section||'Menu',item:o.item||'',price:parseFloat(String(o.price||'').replace(/[$,]/g,''))||0,description:o.description||'',tags:o.tags||'',sold_out:/^(true|yes|1|sold.?out|86)$/i.test(o.sold_out||''),image:o.image||'',show_from:o.show_from||'',show_until:o.show_until||''}}).filter(i=>i.item)}
 function importCSV(e){let f=e.target.files[0];if(!f)return;f.text().then(t=>{items=parseCSV(t);csvMsg.innerHTML=`<div class="ok">✓ Imported ${items.length} items, ${cats().length} categories. Assign categories to cards below.</div>`;render()})}
-function connectPOS(){posMsg.innerHTML='<div class="warn">Connecting to Shift4… (simulated)</div>';setTimeout(()=>{posMsg.innerHTML=`<div class="ok">✓ Connected (simulated). ${items.length} items synced just now — prices & 86 status will stay current from the register. Assign categories to cards below.</div>`;render()},700)}
+function connectPOS(name,msgId){let m=document.getElementById(msgId);m.innerHTML=`<div class="warn">Connecting to ${name}… (simulated)</div>`;setTimeout(()=>{m.innerHTML=`<div class="ok">✓ ${name} connected (simulated). ${items.length} items synced just now — prices & 86 / sold-out status will stay current. Assign categories to cards below.</div>`;render()},700)}
 function setImage(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{hero=r.result;render()};r.readAsDataURL(f)}
 function render(){if(cardIdx>=cards.length)cardIdx=0;renderSteps();renderTypes();renderBoard();renderEditor();renderCards();
 document.getElementById('publishSummary').innerHTML=`Ready: <b>${cur.toUpperCase()}</b> design · ${items.length} items · ${cards.length} cards · ${cards.reduce((a,c)=>a+ +c.dwell,0)}s loop (${cards.map(c=>esc(c.name)+' '+c.dwell+'s').join(' → ')})`}
