@@ -1,109 +1,242 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Integrated Ambiance — Menu Boards Prototype</title>
+<title>IA Menu — Wizard Prototype</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#14181F;color:#F7F3EA}
-header{padding:22px 28px 8px;display:flex;justify-content:space-between;gap:20px;align-items:end;flex-wrap:wrap}
-h1{margin:0;font-size:34px}h1 span{color:#D4AF37}.sub{color:#c9c2b4;margin-top:6px}
-.wrap{padding:16px 28px 34px;display:grid;grid-template-columns:250px 1fr;gap:20px}
-@media(max-width:900px){.wrap{grid-template-columns:1fr}}
-.panel{background:#20262f;border:1px solid #39414d;border-radius:16px;padding:16px}
-.panel h3{margin:4px 0 10px;color:#D4AF37;text-transform:uppercase;letter-spacing:.12em;font-size:13px}
-.var{display:block;width:100%;text-align:left;margin:7px 0;padding:11px 12px;border-radius:11px;border:1px solid #454e5c;background:#171c23;color:#fff;cursor:pointer}
-.var b{display:block}.var small{color:#bdb5a4}.var.on{border-color:#D4AF37;background:#332d1d;box-shadow:inset 4px 0 #B3232A}
+header{padding:20px 28px 6px;display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:12px}
+h1{margin:0;font-size:32px}h1 span{color:#D4AF37}.sub{color:#c9c2b4;margin-top:5px}
+.steps{display:flex;gap:10px;padding:16px 28px;flex-wrap:wrap}
+.step{flex:1;min-width:210px;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid #454e5c;background:#1b212a;color:#fff;cursor:pointer}
+.step b{font-size:17px}.step small{display:block;color:#bdb5a4;margin-top:3px}.step .n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:#39414d;align-items:center;justify-content:center;font-weight:900;margin-right:8px}
+.step.on{border-color:#D4AF37;background:#332d1d}.step.on .n{background:#B3232A}.step.done .n{background:#D4AF37;color:#17130a}
+.wrap{padding:4px 28px 40px;max-width:1500px;margin:auto}
 .stage{background:#0b0e13;border:1px solid #39414d;border-radius:18px;padding:14px}
-.board{aspect-ratio:16/9;width:100%;border-radius:12px;overflow:hidden;position:relative;font-size:clamp(10px,1.35vw,20px)}
-.board-inner{position:absolute;inset:0;padding:4.2% 4.6%;display:flex;flex-direction:column}
-.kicker{letter-spacing:.28em;text-transform:uppercase;font-size:.62em;font-weight:800}
-.title{font-size:2.55em;line-height:.95;margin:.12em 0 .25em;font-weight:900}
+.stagebar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.cardtabs{display:flex;gap:8px;flex-wrap:wrap}.ctab{padding:8px 12px;border-radius:999px;border:1px solid #454e5c;background:#171c23;color:#fff;cursor:pointer;font-weight:700}
+.ctab.on{background:#D4AF37;color:#17130a;border-color:#D4AF37}.ctab small{opacity:.75;font-weight:600}
+.board{aspect-ratio:16/9;width:100%;border-radius:12px;overflow:hidden;position:relative;font-size:clamp(10px,1.35vw,20px);background:var(--bg,#171512);color:var(--tx,#f3ead8);font-family:var(--font,Inter,system-ui,sans-serif)}
+.board-inner{position:absolute;inset:0;padding:4% 4.6%;display:flex;flex-direction:column}
+.kicker{letter-spacing:.28em;text-transform:uppercase;font-size:.62em;font-weight:800;opacity:.85}
+.title{font-size:2.5em;line-height:.95;margin:.1em 0 .22em;font-weight:900}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 3.2em;flex:1;align-content:start}
-.sec{font-size:.82em;letter-spacing:.22em;text-transform:uppercase;font-weight:900;margin:.75em 0 .35em}
-.row{display:flex;align-items:baseline;gap:.45em;padding:.24em 0;border-bottom:1px dotted rgba(127,127,127,.45)}
-.row .nm{font-weight:700}.row .ds{display:block;font-weight:400;opacity:.72;font-size:.72em}
-.row .pr{margin-left:auto;font-weight:900;white-space:nowrap}
-.sold{opacity:.48}.sold .nm{text-decoration:line-through}.stamp{color:#fff;background:#B3232A;border-radius:4px;padding:.08em .4em;font-size:.62em;font-weight:900;letter-spacing:.08em;transform:rotate(-3deg)}
+.sec{font-size:.84em;letter-spacing:.22em;text-transform:uppercase;font-weight:900;margin:.7em 0 .32em;color:var(--ac,#D4AF37)}
+.row{display:flex;align-items:baseline;gap:.45em;padding:.23em 0;border-bottom:1px dotted rgba(140,140,140,.5)}
+.row .nm{font-weight:700}.row .ds{display:block;font-weight:400;opacity:.72;font-size:.72em}.row .pr{margin-left:auto;font-weight:900;white-space:nowrap}
+.sold{opacity:.48}.sold .nm{text-decoration:line-through}.stamp{color:#fff;background:#B3232A;border-radius:4px;padding:.08em .4em;font-size:.62em;font-weight:900;transform:rotate(-3deg)}
 .foot{margin-top:auto;display:flex;justify-content:space-between;font-size:.68em;opacity:.85;padding-top:.7em}
-.icon{width:2.1em;height:2.1em;flex:none}.icons{display:flex;gap:1em;align-items:center}
-/* variations */
-.v1{background:#171512;color:#f3ead8}.v1 .sec{color:#D4AF37}.v1 .title{font-family:Georgia,serif;font-style:italic}
-.v2{background:#c9a876;color:#21180f}.v2 .sec{color:#7a1f24}.v2 .title{font-family:Georgia,serif}
-.v3{background:#f5c518;color:#17130a}.v3 .board-inner{background:linear-gradient(90deg,#f5c518 62%,#B3232A 62%)}.v3 .cols{width:58%}.v3 .sec{color:#B3232A}.v3 .side{position:absolute;right:4%;top:16%;width:29%;color:#fff;text-align:center}
-.p1,.p2,.p3{background:#111;color:#fff}.photo{border-radius:14px;background:linear-gradient(135deg,#7a2d16,#d98a2b 45%,#5b1d12);position:relative;overflow:hidden;display:flex;align-items:end;padding:1em;font-weight:900}
-.photo:before{content:"";position:absolute;left:14%;right:14%;top:24%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#f7e3b0 0 34%,#d98a2b 35% 52%,#fff7e6 53% 70%,#b9a888 71% 100%);box-shadow:0 18px 35px #0008}
-.photo span{color:#fff;position:relative;background:#000a;padding:.35em .6em;border-radius:8px}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.p1 .layout{display:grid;grid-template-columns:38% 1fr;gap:2em;flex:1;min-height:0}.p1 .photo{min-height:100%}
-.p2 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1em;flex:1}.p2 .card{background:#fff;color:#191919;border-radius:14px;overflow:hidden}.p2 .card .photo{height:48%;border-radius:0}.p2 .card div:last-child{padding:.7em}
-.p3 .photo{position:absolute;inset:0;border-radius:0}.p3 .sheet{position:relative;margin-left:auto;width:55%;background:#fffdf7;color:#1d1a14;border-radius:16px;padding:1.2em 1.4em;height:100%}
-.c1{background:#fff;color:#191919}.c1 .sec{color:#B3232A}.c1 .title{font-weight:300;letter-spacing:-.03em}
-.c2{background:#191d23;color:#f7f3ea}.c2 .sec{color:#D4AF37}
-.c3{background:#f7f3ea;color:#241d14}.c3 .title{font-family:Georgia,serif}.c3 .sec{color:#8a6d1f;border-bottom:2px solid #241d14;padding-bottom:.25em}
-.tools{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}@media(max-width:900px){.tools{grid-template-columns:1fr}}
-label{font-size:13px;color:#d8d0bf}input,select,textarea{width:100%;margin:5px 0 10px;padding:10px;border-radius:9px;border:1px solid #4a5362;background:#11161d;color:#fff}
-button.act{background:#B3232A;color:#fff;border:0;border-radius:10px;padding:11px 14px;font-weight:800;cursor:pointer;margin:4px 4px 4px 0}
-button.gold{background:#D4AF37;color:#17130a}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px;border-bottom:1px solid #39414d;text-align:left}
-td input{margin:0;padding:6px}.note{color:#c9c2b4;font-size:14px;line-height:1.5}code{color:#ffd970}
+.icon{width:2em;height:2em}.icons{display:flex;gap:.8em;align-items:center}
+.photo{border-radius:14px;background:linear-gradient(135deg,#7a2d16,#d98a2b 45%,#5b1d12);position:relative;overflow:hidden;display:flex;align-items:end;padding:1em;font-weight:900;min-height:120px}
+.photo:before{content:"";position:absolute;left:16%;right:16%;top:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#f7e3b0 0 34%,#d98a2b 35% 52%,#fff7e6 53% 70%,#b9a888 71%)}
+.photo span{position:relative;background:#000a;color:#fff;padding:.35em .6em;border-radius:8px}.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.layout{display:grid;grid-template-columns:36% 1fr;gap:2em;flex:1;min-height:0}.layout .photo{min-height:100%}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:1em;flex:1}.cards3 .card{background:#fff;color:#191919;border-radius:14px;overflow:hidden}.cards3 .photo{height:46%;border-radius:0;min-height:0}.cards3 .card div:last-child{padding:.7em}
+.sheet{position:relative;margin-left:auto;width:56%;background:#fffdf7;color:#1d1a14;border-radius:16px;padding:1.1em 1.3em;height:100%;overflow:hidden}
+.fullphoto{position:absolute;inset:0;border-radius:0}
+.panel{background:#20262f;border:1px solid #39414d;border-radius:16px;padding:18px;margin-top:20px}
+.panel h2{margin:0 0 6px;font-size:22px}.panel h3{margin:4px 0 10px;color:#D4AF37;text-transform:uppercase;letter-spacing:.12em;font-size:13px}
+.note{color:#c9c2b4;line-height:1.55}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:1000px){.grid3{grid-template-columns:1fr}}
+.typecard{border:1px solid #454e5c;border-radius:16px;padding:14px;background:#171c23}
+.var{display:block;width:100%;text-align:left;margin:8px 0;padding:12px;border-radius:11px;border:1px solid #454e5c;background:#11161d;color:#fff;cursor:pointer}
+.var b{display:block;font-size:16px}.var small{color:#bdb5a4}.var.on{border-color:#D4AF37;background:#332d1d;box-shadow:inset 4px 0 #B3232A}
+.mini{height:74px;border-radius:9px;margin-bottom:9px;padding:9px;font-size:11px;font-weight:800;overflow:hidden}
+button.act{background:#B3232A;color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:800;cursor:pointer;margin:4px 4px 4px 0;font-size:15px}
+button.gold{background:#D4AF37;color:#17130a}button.ghost{background:#2b333f;color:#fff;border:1px solid #4a5362}
+.navrow{display:flex;justify-content:space-between;margin-top:22px;flex-wrap:wrap;gap:10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tab{padding:10px 16px;border-radius:999px;border:1px solid #454e5c;background:#171c23;color:#fff;cursor:pointer;font-weight:800}.tab.on{background:#B3232A;border-color:#B3232A}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;color:#D4AF37;padding:8px;border-bottom:2px solid #39414d}td{padding:6px;border-bottom:1px solid #39414d;vertical-align:middle}
+td input,td select{width:100%;padding:9px;border-radius:8px;border:1px solid #4a5362;background:#11161d;color:#fff;font-size:15px}
+input[type=number]{min-width:76px}.del{background:none;border:0;color:#ff8a8a;font-size:20px;cursor:pointer}
+label{font-size:14px;color:#d8d0bf;display:block;margin-top:10px}
+.field{width:100%;margin:5px 0 10px;padding:11px;border-radius:9px;border:1px solid #4a5362;background:#11161d;color:#fff;font-size:15px}
+input[type=color].field{height:48px;padding:4px}
+.cardrow{border:1px solid #454e5c;border-radius:14px;padding:14px;margin:12px 0;background:#171c23}
+.cardhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.cardhead input[type=text]{flex:1;min-width:180px;padding:10px;border-radius:9px;border:1px solid #4a5362;background:#11161d;color:#fff;font-size:16px;font-weight:800}
+.dwell{display:flex;align-items:center;gap:7px}.dwell input{width:76px;padding:10px;border-radius:9px;border:1px solid #4a5362;background:#11161d;color:#fff;font-size:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}.chip{padding:8px 13px;border-radius:999px;border:1px solid #4a5362;background:#11161d;color:#d8d0bf;cursor:pointer;font-weight:700}
+.chip.on{background:#D4AF37;color:#17130a;border-color:#D4AF37}.chip small{opacity:.7}
+.warn{background:#3a2418;border:1px solid #b97a2b;color:#ffd9a8;border-radius:11px;padding:11px 14px;margin-top:12px}
+.ok{background:#1d3320;border:1px solid #4d8a55;color:#c9f0cd;border-radius:11px;padding:11px 14px;margin-top:12px}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800;margin-top:10px}.flow .f{background:#2b333f;border-radius:9px;padding:8px 12px}.flow .arr{color:#D4AF37}
+code{color:#ffd970}.hidden{display:none}
 </style></head><body>
-<header><div><h1>Menu Boards <span>3 types × 3 variations</span></h1><div class="sub">Integrated Ambiance prototype · sample Santiam Eagles menu · editable data, image swap, CSV import</div></div><div class="sub">1920×1080 board preview</div></header>
+<header><div><h1>IA Menu <span>wizard</span></h1><div class="sub">Integrated Ambiance menu widget for the Ambiance interface · prototype · sample Santiam Eagles menu</div></div><div class="sub">1920×1080 preview · cards rotate by dwell</div></header>
+
+<nav class="steps" id="steps"></nav>
 <div class="wrap">
-<aside class="panel"><h3>1 · Vector art / icons</h3><div id="vars"></div>
-<h3 style="margin-top:18px">How it works</h3><p class="note">Pick a variation. Edit items below, upload a photo/art file, or import the standard CSV. Same content model feeds every design — and later, POS API sync.</p></aside>
-<main><div class="stage"><div class="board" id="board"></div></div>
-<div class="tools">
-<section class="panel"><h3>Edit menu content</h3><div id="editor"></div>
-<button class="act" onclick="addItem()">+ Add item</button><button class="act gold" onclick="exportCSV()">Download current CSV</button>
-<a href="sample-menu.csv" download><button class="act gold" type="button">Download sample CSV</button></a></section>
-<section class="panel"><h3>Images / art & CSV import</h3>
-<label>Hero / featured image (client upload or royalty-free file)</label><input type="file" accept="image/*" onchange="setImage(event)">
-<label>Import menu CSV</label><input type="file" accept=".csv,text/csv" onchange="importCSV(event)">
-<p class="note">Standard columns: <code>section,item,price,description,tags,sold_out,image,show_from,show_until</code>. Image may be a URL or asset-library ID. Sold-out items stay visible with a SOLD OUT stamp.</p>
-<label>Venue name</label><input id="venue" value="Santiam Eagles #3384" oninput="render()">
-<label>Board headline</label><input id="headline" value="Kitchen Menu" oninput="render()"></section>
-</div></main></div>
+  <div class="stage">
+    <div class="stagebar"><div class="cardtabs" id="cardtabs"></div>
+    <div><button class="act ghost" id="playBtn" onclick="togglePlay()">▶ Play rotation</button><span class="note" id="loopInfo"></span></div></div>
+    <div class="board" id="board"></div>
+  </div>
+
+  <!-- STEP 1 -->
+  <section class="panel steppage" id="page1">
+    <h2>Step 1 — Select a menu type</h2><p class="note">Three types, three variations each. Tap one — the preview above updates live. Content stays the same when you switch designs.</p>
+    <div class="grid3" id="typeGrid"></div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="panel steppage hidden" id="page2">
+    <h2>Step 2 — Create / upload / connect menu content</h2>
+    <div class="tabs">
+      <button class="tab on" data-src="manual" onclick="srcTab(this)">✏️ Create manually</button>
+      <button class="tab" data-src="csv" onclick="srcTab(this)">⬆ Upload CSV</button>
+      <button class="tab" data-src="pos" onclick="srcTab(this)">🔌 Connect POS</button>
+    </div>
+    <div id="src-manual">
+      <p class="note">Full-width editor — every field readable. Category decides which card an item appears on (card builder below); a category never splits across cards.</p>
+      <div style="overflow-x:auto"><table><thead><tr><th style="width:17%">Category</th><th style="width:24%">Item</th><th>Description</th><th style="width:11%">Price</th><th style="width:13%">Tags</th><th style="width:6%">86</th><th style="width:4%"></th></tr></thead><tbody id="editor"></tbody></table></div>
+      <button class="act" onclick="addItem()">+ Add item</button>
+      <button class="act gold" onclick="exportCSV()">Download current CSV</button>
+    </div>
+    <div id="src-csv" class="hidden">
+      <p class="note">Standard columns: <code>section,item,price,description,tags,sold_out,image,show_from,show_until</code>. Download the sample, fill it in, upload it back — categories become assignable to cards automatically.</p>
+      <button class="act gold" onclick="sampleCSV()">Download sample CSV</button>
+      <label>Upload menu CSV</label><input class="field" type="file" accept=".csv,text/csv" onchange="importCSV(event)">
+      <div id="csvMsg"></div>
+    </div>
+    <div id="src-pos" class="hidden">
+      <p class="note">Connect the point-of-sale and the menu fills itself: items, prices and 86 status sync from the register. CSV/manual stays as override. <b>Prototype:</b> simulated Shift4 connection.</p>
+      <button class="act gold" onclick="connectPOS()">Connect Shift4 (simulated)</button>
+      <div id="posMsg"></div>
+    </div>
+
+    <h3 style="margin-top:26px">Menu cards — what shows, in what order, for how long</h3>
+    <p class="note">Each card is one screen in the rotation. Assign whole categories to a card — tapping a category here moves it off any other card, so a category is never split. Set dwell per card; order cards so the flow reads like a menu: starters → mains → drinks → desserts.</p>
+    <div class="flow" id="flow"></div>
+    <div id="cardBuilder"></div>
+    <button class="act" onclick="addCard()">+ Add card</button>
+    <div id="cardMsg"></div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="panel steppage hidden" id="page3">
+    <h2>Step 3 — Customize</h2><p class="note">Images, fonts and colors for the selected design. Changes preview live above.</p>
+    <div class="grid3">
+      <div><h3>Images / art</h3>
+        <label>Hero / featured image (client upload or royalty-free file)</label><input class="field" type="file" accept="image/*" onchange="setImage(event)">
+        <button class="act ghost" onclick="hero='';render()">Remove image</button>
+        <p class="note">Vector designs swap icon art instead of photos. Missing image falls back gracefully — never a blank board.</p></div>
+      <div><h3>Words</h3>
+        <label>Venue name</label><input class="field" id="venue" value="Santiam Eagles #3384" oninput="render()">
+        <label>Board headline</label><input class="field" id="headline" value="Kitchen Menu" oninput="render()">
+        <label>Footer line</label><input class="field" id="footer" value="Kitchen open · ask about tonight's special" oninput="render()"></div>
+      <div><h3>Font & colors</h3>
+        <label>Font</label><select class="field" id="fontSel" onchange="custom.font=this.value;render()">
+          <option value="Inter,system-ui,sans-serif">Modern sans</option><option value="Georgia,serif">Serif / editorial</option>
+          <option value="'Trebuchet MS',sans-serif">Friendly rounded</option><option value="'Courier New',monospace">Typewriter / diner</option></select>
+        <label>Background color</label><input class="field" type="color" id="bgPick" value="#171512" oninput="custom.bg=this.value;render()">
+        <label>Text color</label><input class="field" type="color" id="txPick" value="#f3ead8" oninput="custom.tx=this.value;render()">
+        <label>Accent color (category heads)</label><input class="field" type="color" id="acPick" value="#D4AF37" oninput="custom.ac=this.value;render()">
+        <button class="act ghost" onclick="resetCustom()">Reset to design defaults</button></div>
+    </div>
+    <div class="ok" id="publishSummary"></div>
+    <button class="act gold" onclick="alert('Prototype: this publishes the menu feed — players re-render automatically.')">Publish menu</button>
+  </section>
+
+  <div class="navrow"><button class="act ghost" id="backBtn" onclick="go(step-1)">← Back</button>
+  <button class="act" id="nextBtn" onclick="go(step+1)">Next →</button></div>
+</div>
 <script>
 const ICONS={burger:'<svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><path d="M10 26c3-10 12-15 22-15s19 5 22 15H10zM8 36h48M10 46c8 7 36 7 44 0"/></svg>',
 coffee:'<svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 24h34v18c0 8-6 12-17 12S12 50 12 42zM46 29h4a8 8 0 010 16h-5M20 16c0-4 4-4 4-8M32 16c0-4 4-4 4-8"/></svg>',
 fish:'<svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 32c10-13 24-18 36-10l14-8-4 18 4 18-14-8C30 50 16 45 6 32z"/><circle cx="20" cy="29" r="2" fill="currentColor"/></svg>',
 star:'<svg class="icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><path d="M32 6l7 17 18 2-13 12 4 18-16-9-16 9 4-18L7 25l18-2z"/></svg>'};
 let items=[
-['Appetizers','Cheese Curds',6,'','',false],['Appetizers','Jalapeño Poppers',6,'','',false],['Appetizers','Mozzarella Sticks',6,'','',false],['Appetizers','Onion Rings',6,'','',true],
-['Bar Food','Burger',5.5,'Classic lodge burger','featured',false],['Bar Food','Chicken Wings',6,'','',false],['Bar Food','French Dips',8,'','',false],['Bar Food','Steak Fingers',12,'House favorite','featured',false],
-['Bar Food','Beer-Battered Cod (2 pc)',5,'','',false],['Bar Food','Chicken Strips',5.5,'','',false],['Snacks','Chip Bags',1,'','',false],['Snacks','Nuts',1,'','',false]
-].map(a=>({section:a[0],item:a[1],price:a[2],description:a[3],tags:a[4],sold_out:a[5]}));
-const VARS=[['v1','Vector','V1 Chalkboard Icons','Black chalk, cream line art'],['v2','Vector','V2 Kraft Diner','Kraft, slab + script feel'],['v3','Vector','V3 Pop Blocks','Yellow/red, bold icons'],
-['p1','Photo','P1 Hero Left','Big editable photo + list'],['p2','Photo','P2 Photo Cards','Featured item cards'],['p3','Photo','P3 Full-Bleed Sheet','Photo backdrop + menu sheet'],
-['c1','Clean','C1 White Minimal','Bright, lots of air'],['c2','Clean','C2 Dark Simple','Dark columns, gold heads'],['c3','Clean','C3 Cream Editorial','Serif, printed-menu feel']];
-let cur='v1',hero='';
-const vars=document.getElementById('vars');let lastType='';
-VARS.forEach(v=>{if(v[1]!==lastType&&lastType){let h=document.createElement('h3');h.style.marginTop='18px';h.textContent=v[1]==='Photo'?'2 · Editable photo':'3 · Clean-simple';vars.appendChild(h)}lastType=v[1];
-let b=document.createElement('button');b.className='var'+(v[0]==cur?' on':'');b.id='b-'+v[0];b.innerHTML=`<b>${v[2]}</b><small>${v[3]}</small>`;b.onclick=()=>{cur=v[0];document.querySelectorAll('.var').forEach(x=>x.classList.remove('on'));b.classList.add('on');render()};vars.appendChild(b)});
+['Appetizers','Cheese Curds',6,'',''],['Appetizers','Jalapeño Poppers',6,'',''],['Appetizers','Mozzarella Sticks',6,'',''],['Appetizers','Onion Rings',6,'','',true],
+['Bar Food','Burger',5.5,'Classic lodge burger','featured'],['Bar Food','Chicken Wings',6,'',''],['Bar Food','French Dips',8,'',''],['Bar Food','Steak Fingers',12,'House favorite','featured'],
+['Bar Food','Beer-Battered Cod (2 pc)',5,'',''],['Bar Food','Chicken Strips',5.5,'',''],
+['Drinks','Draft Beer',4,'Rotating taps',''],['Drinks','Well Drinks',5,'',''],['Drinks','Soda / Iced Tea',2,'Free refills',''],['Drinks','Coffee',1.5,'',''],
+['Snacks & Desserts','Chip Bags',1,'',''],['Snacks & Desserts','Nuts',1,'',''],['Snacks & Desserts','Pie Slice',4,'Ask for today\'s pie','featured']
+].map(a=>({section:a[0],item:a[1],price:a[2],description:a[3],tags:a[4],sold_out:!!a[5]}));
+let cards=[
+ {name:'Card 1 · Starters & Mains',dwell:14,cats:['Appetizers','Bar Food']},
+ {name:'Card 2 · Drinks & Sweets',dwell:10,cats:['Drinks','Snacks & Desserts']}];
+const TYPES=[['Vector art / icons','Line icons & graphics, no photos needed',[['v1','V1 Chalkboard Icons','Black chalk, cream line art','#171512','#f3ead8'],['v2','V2 Kraft Diner','Kraft, slab + script feel','#c9a876','#21180f'],['v3','V3 Pop Blocks','Yellow/red, bold icons','#f5c518','#17130a']]],
+['Editable photo','Swap in client or royalty-free photos',[['p1','P1 Hero Left','Big editable photo + list','#222','#fff'],['p2','P2 Photo Cards','Featured item cards','#fff','#191919'],['p3','P3 Full-Bleed Sheet','Photo backdrop + menu sheet','#f7f3ea','#1d1a14']]],
+['Clean-simple','Type only, maximum readability',[['c1','C1 White Minimal','Bright, lots of air','#ffffff','#191919'],['c2','C2 Dark Simple','Dark columns, gold heads','#191d23','#f7f3ea'],['c3','C3 Cream Editorial','Serif, printed-menu feel','#f7f3ea','#241d14']]]];
+const DEFAULTS={v1:{bg:'#171512',tx:'#f3ead8',ac:'#D4AF37'},v2:{bg:'#c9a876',tx:'#21180f',ac:'#7a1f24'},v3:{bg:'#f5c518',tx:'#17130a',ac:'#B3232A'},
+p1:{bg:'#14181F',tx:'#ffffff',ac:'#D4AF37'},p2:{bg:'#14181F',tx:'#ffffff',ac:'#D4AF37'},p3:{bg:'#14181F',tx:'#ffffff',ac:'#D4AF37'},
+c1:{bg:'#ffffff',tx:'#191919',ac:'#B3232A'},c2:{bg:'#191d23',tx:'#f7f3ea',ac:'#D4AF37'},c3:{bg:'#f7f3ea',tx:'#241d14',ac:'#8a6d1f'}};
+let cur='v1',hero='',step=1,cardIdx=0,playing=false,playTimer=null,custom={...DEFAULTS.v1,font:'Inter,system-ui,sans-serif'};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const money=n=>'$'+Number(n||0).toFixed(2).replace(/\.00$/,'');
-function sections(){let m={};items.forEach(i=>(m[i.section]??=[]).push(i));return Object.entries(m)}
+const cats=()=>[...new Set(items.map(i=>i.section))];
+const cardItems=c=>items.filter(i=>c.cats.includes(i.section));
+/* wizard */
+const STEPDEF=[[1,'Select menu type','Vector · Photo · Clean-simple'],[2,'Menu content & cards','Create / upload / connect POS'],[3,'Customize','Images · fonts · colors']];
+function renderSteps(){document.getElementById('steps').innerHTML=STEPDEF.map(s=>`<button class="step ${step===s[0]?'on':step>s[0]?'done':''}" onclick="go(${s[0]})"><span class="n">${step>s[0]?'✓':s[0]}</span><b>${s[1]}</b><small>${s[2]}</small></button>`).join('');
+document.getElementById('backBtn').style.visibility=step===1?'hidden':'visible';
+document.getElementById('nextBtn').textContent=step===3?'✓ Review & publish above':'Next: '+STEPDEF[step][1]+' →';
+document.getElementById('nextBtn').style.visibility=step===3?'hidden':'visible'}
+function go(n){step=Math.min(3,Math.max(1,n));[1,2,3].forEach(i=>document.getElementById('page'+i).classList.toggle('hidden',i!==step));renderSteps();render();window.scrollTo({top:0,behavior:'smooth'})}
+function srcTab(b){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===b));['manual','csv','pos'].forEach(s=>document.getElementById('src-'+s).classList.toggle('hidden',s!==b.dataset.src))}
+/* step 1 */
+function renderTypes(){document.getElementById('typeGrid').innerHTML=TYPES.map(t=>`<div class="typecard"><h3>${t[0]}</h3><p class="note">${t[1]}</p>${t[2].map(v=>`<button class="var ${cur===v[0]?'on':''}" onclick="pick('${v[0]}')"><div class="mini" style="background:${v[3]};color:${v[4]}">${esc(document.getElementById('venue').value)}<br><span style="font-size:17px">${esc(document.getElementById('headline').value)}</span><br>Appetizers · Bar Food · Drinks</div><b>${v[1]}</b><small>${v[2]}</small></button>`).join('')}</div>`).join('')}
+function pick(v){cur=v;custom={...DEFAULTS[v],font:custom.font};syncPickers();render()}
+function syncPickers(){bgPick.value=custom.bg;txPick.value=custom.tx;acPick.value=custom.ac}
+function resetCustom(){custom={...DEFAULTS[cur],font:'Inter,system-ui,sans-serif'};fontSel.value=custom.font;syncPickers();render()}
+/* board preview (current card only) */
 function rows(list){return list.map(i=>`<div class="row ${i.sold_out?'sold':''}"><span class="nm">${esc(i.item)}${i.description?`<span class="ds">${esc(i.description)}</span>`:''}</span>${i.sold_out?'<span class="stamp">SOLD OUT</span>':''}<span class="pr">${money(i.price)}</span></div>`).join('')}
-function cols(){return `<div class="cols">${sections().map(([s,l])=>`<div><div class="sec">${esc(s)}</div>${rows(l)}</div>`).join('')}</div>`}
-function head(icon=''){return `<div class="kicker">${esc(document.getElementById('venue').value)}</div><div class="icons">${icon}<div class="title">${esc(document.getElementById('headline').value)}</div></div>`}
-function foot(){return `<div class="foot"><span>Kitchen open · ask about tonight's special</span><span>Screens by Integrated Ambiance</span></div>`}
-function photo(label){return `<div class="photo">${hero?`<img src="${hero}">`:''}<span>${label}</span></div>`}
-function render(){let b=document.getElementById('board');b.className='board '+cur;let h='';
- if(cur==='v1')h=`<div class="board-inner">${head(ICONS.burger+ICONS.coffee+ICONS.fish)}${cols()}${foot()}</div>`;
- if(cur==='v2')h=`<div class="board-inner">${head(ICONS.star)}${cols()}${foot()}</div>`;
- if(cur==='v3')h=`<div class="board-inner">${head(ICONS.burger)}${cols()}<div class="side">${ICONS.star}<div class="title">Tonight</div><p>Steak Fingers<br><b>$12</b></p><p>Burger<br><b>$5.50</b></p></div>${foot()}</div>`;
- if(cur==='p1')h=`<div class="board-inner">${head()}<div class="layout">${photo('Featured photo — click upload to swap')}<div>${cols()}</div></div>${foot()}</div>`;
- if(cur==='p2'){let f=items.filter(i=>i.tags.includes('featured')).concat(items).slice(0,3);h=`<div class="board-inner">${head()}<div class="cards">${f.map(i=>`<div class="card">${photo(esc(i.item))}<div><b>${esc(i.item)}</b><div>${esc(i.description||i.section)}</div><h2>${money(i.price)}</h2></div></div>`).join('')}</div>${foot()}</div>`}
- if(cur==='p3')h=`${photo('Full-bleed food photo')}<div class="board-inner"><div class="sheet">${head()}${cols()}${foot()}</div></div>`;
- if(['c1','c2','c3'].includes(cur))h=`<div class="board-inner">${head()}${cols()}${foot()}</div>`;
- b.innerHTML=h;renderEditor()}
-function renderEditor(){document.getElementById('editor').innerHTML=`<table><tr><th>Section</th><th>Item</th><th>Price</th><th>86</th><th></th></tr>${items.map((i,n)=>`<tr>
-<td><input value="${esc(i.section)}" onchange="items[${n}].section=this.value;render()"></td><td><input value="${esc(i.item)}" onchange="items[${n}].item=this.value;render()"></td>
-<td><input type="number" step="0.25" value="${i.price}" onchange="items[${n}].price=this.value;render()"></td>
-<td><input type="checkbox" ${i.sold_out?'checked':''} onchange="items[${n}].sold_out=this.checked;render()"></td>
-<td><button onclick="items.splice(${n},1);render()">×</button></td></tr>`).join('')}</table>`}
-function addItem(){items.push({section:'Bar Food',item:'New Item',price:0,description:'',tags:'',sold_out:false});render()}
+function cols(list){let m={};list.forEach(i=>(m[i.section]??=[]).push(i));return `<div class="cols">${Object.entries(m).map(([s,l])=>`<div><div class="sec">${esc(s)}</div>${rows(l)}</div>`).join('')||'<p>No categories on this card yet — assign some in Step 2.</p>'}</div>`}
+function head(icon=''){return `<div class="kicker">${esc(venue.value)}</div><div class="icons">${icon}<div class="title">${esc(headline.value)}</div></div>`}
+function foot(){return `<div class="foot"><span>${esc(footer.value)}</span><span>${esc(cards[cardIdx]?.name||'')} · Screens by Integrated Ambiance</span></div>`}
+function photo(label,cls=''){return `<div class="photo ${cls}">${hero?`<img src="${hero}">`:''}<span>${label}</span></div>`}
+function renderBoard(){let b=document.getElementById('board');b.style.setProperty('--bg',custom.bg);b.style.setProperty('--tx',custom.tx);b.style.setProperty('--ac',custom.ac);b.style.setProperty('--font',custom.font);
+let list=cardItems(cards[cardIdx]||{cats:[]}),h='';
+if(cur==='v1')h=`<div class="board-inner">${head(ICONS.burger+ICONS.coffee+ICONS.fish)}${cols(list)}${foot()}</div>`;
+else if(cur==='v2')h=`<div class="board-inner">${head(ICONS.star)}${cols(list)}${foot()}</div>`;
+else if(cur==='v3')h=`<div class="board-inner">${head(ICONS.burger)}${cols(list)}${foot()}</div>`;
+else if(cur==='p1')h=`<div class="board-inner">${head()}<div class="layout">${photo('Featured photo — swap in Step 3')}<div>${cols(list)}</div></div>${foot()}</div>`;
+else if(cur==='p2'){let f=list.filter(i=>i.tags.includes('featured')).concat(list).slice(0,3);h=`<div class="board-inner">${head()}<div class="cards3">${f.map(i=>`<div class="card">${photo(esc(i.item))}<div><b>${esc(i.item)}</b><div>${esc(i.description||i.section)}</div><h2>${money(i.price)}</h2></div></div>`).join('')}</div>${foot()}</div>`}
+else if(cur==='p3')h=`${photo('Full-bleed food photo','fullphoto')}<div class="board-inner"><div class="sheet">${head()}${cols(list)}${foot()}</div></div>`;
+else h=`<div class="board-inner">${head()}${cols(list)}${foot()}</div>`;
+b.innerHTML=h;
+document.getElementById('cardtabs').innerHTML=cards.map((c,i)=>`<button class="ctab ${i===cardIdx?'on':''}" onclick="cardIdx=${i};stopPlay();render()">${esc(c.name)} <small>${c.dwell}s</small></button>`).join('');
+document.getElementById('loopInfo').textContent=`Loop: ${cards.reduce((a,c)=>a+ +c.dwell,0)}s · ${cards.length} cards`}
+/* rotation */
+function togglePlay(){playing?stopPlay():startPlay()}
+function startPlay(){playing=true;playBtn.textContent='⏸ Pause rotation';schedule()}
+function stopPlay(){playing=false;clearTimeout(playTimer);playBtn.textContent='▶ Play rotation'}
+function schedule(){clearTimeout(playTimer);playTimer=setTimeout(()=>{if(!playing)return;cardIdx=(cardIdx+1)%cards.length;render();schedule()},(cards[cardIdx]?.dwell||10)*1000)}
+/* step 2 editor */
+function renderEditor(){document.getElementById('editor').innerHTML=items.map((i,n)=>`<tr>
+<td><input value="${esc(i.section)}" onchange="items[${n}].section=this.value;render()"></td>
+<td><input value="${esc(i.item)}" onchange="items[${n}].item=this.value;render()"></td>
+<td><input value="${esc(i.description)}" placeholder="—" onchange="items[${n}].description=this.value;render()"></td>
+<td><input type="number" step="0.25" min="0" value="${i.price}" onchange="items[${n}].price=this.value;render()"></td>
+<td><input value="${esc(i.tags)}" placeholder="featured" onchange="items[${n}].tags=this.value;render()"></td>
+<td style="text-align:center"><input type="checkbox" style="width:22px;height:22px" ${i.sold_out?'checked':''} onchange="items[${n}].sold_out=this.checked;render()"></td>
+<td><button class="del" title="Remove" onclick="items.splice(${n},1);render()">×</button></td></tr>`).join('')}
+function addItem(){items.push({section:cats()[0]||'Menu',item:'New Item',price:0,description:'',tags:'',sold_out:false});render()}
+/* card builder */
+function renderCards(){document.getElementById('flow').innerHTML=cards.map((c,i)=>`${i?'<span class="arr">→</span>':''}<span class="f">${esc(c.name)} · ${c.dwell}s</span>`).join('')+`<span class="arr">↺</span><span class="note">total loop ${cards.reduce((a,c)=>a+ +c.dwell,0)}s</span>`;
+document.getElementById('cardBuilder').innerHTML=cards.map((c,i)=>{let n=cardItems(c).length;return `<div class="cardrow">
+<div class="cardhead"><b style="color:#D4AF37">CARD ${i+1}</b><input type="text" value="${esc(c.name)}" onchange="cards[${i}].name=this.value;render()">
+<label class="dwell" style="margin:0">Dwell <input type="number" min="4" max="60" value="${c.dwell}" onchange="cards[${i}].dwell=Math.max(4,+this.value||10);render()"> sec</label>
+<button class="act ghost" onclick="moveCard(${i},-1)" ${i===0?'disabled':''}>↑</button><button class="act ghost" onclick="moveCard(${i},1)" ${i===cards.length-1?'disabled':''}>↓</button>
+<button class="act ghost" onclick="cardIdx=${i};render();window.scrollTo({top:0,behavior:'smooth'})">Preview</button>
+${cards.length>1?`<button class="del" title="Delete card" onclick="delCard(${i})">×</button>`:''}</div>
+<div class="chips">${cats().map(cat=>`<button class="chip ${c.cats.includes(cat)?'on':''}" onclick="toggleCat(${i},'${esc(cat).replace(/'/g,"\\'")}')">${esc(cat)} <small>${items.filter(x=>x.section===cat).length} items</small></button>`).join('')}</div>
+<p class="note" style="margin:9px 0 0">${n} items on this card${n>14?' — ⚠ crowded at 1080p, consider splitting categories onto another card':n===0?' — ⚠ empty card will show a blank screen':''}</p></div>`}).join('');
+let un=cats().filter(cat=>!cards.some(c=>c.cats.includes(cat)));
+document.getElementById('cardMsg').innerHTML=un.length?`<div class="warn">⚠ Not on any card (won't show): <b>${un.map(esc).join(', ')}</b> — tap the category on a card above to assign it.</div>`:`<div class="ok">✓ Every category is on exactly one card — nothing split, nothing hidden.</div>`}
+function toggleCat(i,cat){let c=cards[i];if(c.cats.includes(cat))c.cats=c.cats.filter(x=>x!==cat);else{cards.forEach(o=>o.cats=o.cats.filter(x=>x!==cat));c.cats.push(cat)}render()}
+function addCard(){cards.push({name:'Card '+(cards.length+1),dwell:10,cats:[]});render()}
+function delCard(i){cards.splice(i,1);cardIdx=Math.min(cardIdx,cards.length-1);render()}
+function moveCard(i,d){[cards[i],cards[i+d]]=[cards[i+d],cards[i]];cardIdx=i+d;render()}
+/* csv / pos / image */
+function csvText(list){return 'section,item,price,description,tags,sold_out,image,show_from,show_until\n'+list.map(i=>[i.section,i.item,Number(i.price).toFixed(2),i.description,i.tags,i.sold_out,'','',''].join(',')).join('\n')}
+function download(name,text){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));a.download=name;a.click()}
+function exportCSV(){download('menu.csv',csvText(items))}
+function sampleCSV(){download('sample-menu.csv',csvText(items.slice(0,6)))}
+function parseCSV(t){let lines=t.trim().split(/\r?\n/),heads=lines.shift().split(',').map(s=>s.trim());return lines.filter(Boolean).map(l=>{let c=l.split(',');let o={};heads.forEach((h,i)=>o[h]=(c[i]||'').trim());return{section:o.section||'Menu',item:o.item||'',price:o.price||0,description:o.description||'',tags:o.tags||'',sold_out:/true|yes|1/i.test(o.sold_out||'')}}).filter(i=>i.item)}
+function importCSV(e){let f=e.target.files[0];if(!f)return;f.text().then(t=>{items=parseCSV(t);csvMsg.innerHTML=`<div class="ok">✓ Imported ${items.length} items, ${cats().length} categories. Assign categories to cards below.</div>`;render()})}
+function connectPOS(){posMsg.innerHTML='<div class="warn">Connecting to Shift4… (simulated)</div>';setTimeout(()=>{posMsg.innerHTML=`<div class="ok">✓ Connected (simulated). ${items.length} items synced just now — prices & 86 status will stay current from the register. Assign categories to cards below.</div>`;render()},700)}
 function setImage(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{hero=r.result;render()};r.readAsDataURL(f)}
-function parseCSV(t){let lines=t.trim().split(/\r?\n/),heads=lines.shift().split(',').map(s=>s.trim());return lines.filter(Boolean).map(l=>{let c=l.split(',');let o={};heads.forEach((h,i)=>o[h]=(c[i]||'').trim());return{section:o.section,item:o.item,price:o.price,description:o.description||'',tags:o.tags||'',sold_out:/true|yes|1/i.test(o.sold_out||'')}})}
-function importCSV(e){let f=e.target.files[0];f.text().then(t=>{items=parseCSV(t);render()})}
-function exportCSV(){let csv='section,item,price,description,tags,sold_out,image,show_from,show_until\n'+items.map(i=>[i.section,i.item,Number(i.price).toFixed(2),i.description,i.tags,i.sold_out,'','',''].join(',')).join('\n');
-let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='menu.csv';a.click()}
-const q=new URLSearchParams(location.search).get('v');if(q&&VARS.some(v=>v[0]==q)){cur=q;document.querySelectorAll('.var').forEach(x=>x.classList.toggle('on',x.id=='b-'+q))}
+function render(){if(cardIdx>=cards.length)cardIdx=0;renderSteps();renderTypes();renderBoard();renderEditor();renderCards();
+document.getElementById('publishSummary').innerHTML=`Ready: <b>${cur.toUpperCase()}</b> design · ${items.length} items · ${cards.length} cards · ${cards.reduce((a,c)=>a+ +c.dwell,0)}s loop (${cards.map(c=>esc(c.name)+' '+c.dwell+'s').join(' → ')})`}
+const q=new URLSearchParams(location.search);if(q.get('v')&&DEFAULTS[q.get('v')]){cur=q.get('v');custom={...DEFAULTS[cur],font:custom.font};syncPickers()}
+if(q.get('step'))step=Math.min(3,Math.max(1,+q.get('step')||1));
+[1,2,3].forEach(i=>document.getElementById('page'+i).classList.toggle('hidden',i!==step));
 render();
 </script></body></html>
