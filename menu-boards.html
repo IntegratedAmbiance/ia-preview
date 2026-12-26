@@ -295,9 +295,9 @@ function connectPOS(name,msgId){let m=document.getElementById(msgId);m.innerHTML
 function setImage(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{hero=r.result;render()};r.readAsDataURL(f)}
 function buildConfig(){return{ia_menu:1,design:cur,venue_name:venue.value,headline:headline.value,footer:footer.value,
 hero_url:(hero&&!hero.startsWith('data:'))?hero:'',custom:{bg:custom.bg,tx:custom.tx,ac:custom.ac,font:custom.font},
-items:items,cards:cards}}
+items:items.map(i=>{let o={section:i.section,item:i.item,price:i.price};if(i.description)o.description=i.description;if(i.tags)o.tags=i.tags;if(i.sold_out)o.sold_out=true;if(i.image)o.image=i.image;if(i.show_from)o.show_from=i.show_from;if(i.show_until)o.show_until=i.show_until;return o}),cards:cards}}
 function exportConfig(){let t=JSON.stringify(buildConfig());configOut.value=t;configOut.select();
-configMsg.innerHTML='<div class="ok">✓ Config exported ('+t.length+' chars). Paste it into the IA Menu widget in mysigns, Save, preview on a test playlist first.'+(hero&&hero.startsWith('data:')?' Note: uploaded hero image is not embedded — set Hero image URL in the widget instead.':'')+'</div>'}
+configMsg.innerHTML=(t.length>2000?'<div class="warn">⚠ Config is '+t.length+' chars — over the mysigns 2,000-char field limit. Host this menu as CSV/JSON and use the widget Menu feed URL (or a data source) instead; paste only a trimmed config.</div>':'<div class="ok">✓ Config exported ('+t.length+' / 2000 chars). Paste it into the IA Menu widget in mysigns, Save, preview on a test playlist first.'+(hero&&hero.startsWith('data:')?' Note: uploaded hero image is not embedded — set Hero image URL in the widget instead.':'')+'</div>'}
 function copyConfig(){if(!configOut.value)exportConfig();navigator.clipboard&&navigator.clipboard.writeText(configOut.value);configOut.select();document.execCommand&&document.execCommand('copy')}
 function loadConfig(){try{let w=JSON.parse(configIn.value);if(w.design&&DEFAULTS[w.design]){cur=w.design;custom={...DEFAULTS[cur],...(w.custom||{})};syncPickers()}
 if(w.venue_name)venue.value=w.venue_name;if(w.headline)headline.value=w.headline;if(w.footer)footer.value=w.footer;
