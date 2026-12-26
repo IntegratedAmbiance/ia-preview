@@ -67,6 +67,7 @@ code{color:#ffd970}.hidden{display:none}
 </style></head><body>
 <header><div><h1>IA Menu <span>wizard</span></h1><div class="sub">IA Menu widget setup · build in 3 steps, export config, paste into the IA Menu widget in mysigns</div></div><div class="sub">1920×1080 preview below the controls · cards rotate by dwell + schedule</div></header>
 
+<div style="padding:10px 28px 0"><label style="font-weight:700;cursor:pointer"><input type="checkbox" id="wizardToggle" checked onchange="toggleWizard(this.checked)"> Wizard on <small>off = all options on one page, adjust manually</small></label></div>
 <nav class="steps" id="steps"></nav>
 <div class="wrap">
   <!-- STEP 1 -->
@@ -213,7 +214,10 @@ function renderSteps(){document.getElementById('steps').innerHTML=STEPDEF.map(s=
 document.getElementById('backBtn').style.visibility=step===1?'hidden':'visible';
 document.getElementById('nextBtn').textContent=step===3?'✓ Review & publish above':'Next: '+STEPDEF[step][1]+' →';
 document.getElementById('nextBtn').style.visibility=step===3?'hidden':'visible'}
-function go(n){step=Math.min(3,Math.max(1,n));[1,2,3].forEach(i=>document.getElementById('page'+i).classList.toggle('hidden',i!==step));renderSteps();render();window.scrollTo({top:0,behavior:'smooth'})}
+let wizardOn=true;try{wizardOn=localStorage.getItem('ia-menu-wizard')!=='off'}catch(e){}
+function applyWizard(){let t=document.getElementById('wizardToggle');if(t)t.checked=wizardOn;[1,2,3].forEach(i=>document.getElementById('page'+i).classList.toggle('hidden',wizardOn&&i!==step));document.querySelector('.navrow').style.display=wizardOn?'':'none';renderSteps()}
+function toggleWizard(on){wizardOn=on;try{localStorage.setItem('ia-menu-wizard',on?'on':'off')}catch(e){}applyWizard();render()}
+function go(n){step=Math.min(3,Math.max(1,n));applyWizard();render();document.getElementById('page'+step).scrollIntoView({behavior:'smooth'})}
 function srcTab(b){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t===b));['manual','csv','square','shopify','shift4'].forEach(s=>document.getElementById('src-'+s).classList.toggle('hidden',s!==b.dataset.src))}
 /* step 1 */
 function renderTypes(){document.getElementById('typeGrid').innerHTML=TYPES.map(t=>`<div class="typecard"><h3>${t[0]}</h3><p class="note">${t[1]}</p>${t[2].map(v=>`<button class="var ${cur===v[0]?'on':''}" onclick="pick('${v[0]}')"><div class="mini" style="background:${v[3]};color:${v[4]}">${esc(document.getElementById('venue').value)}<br><span style="font-size:17px">${esc(document.getElementById('headline').value)}</span><br>Appetizers · Bar Food · Drinks</div><b>${v[1]}</b><small>${v[2]}</small></button>`).join('')}</div>`).join('')}
@@ -297,7 +301,7 @@ function buildConfig(){return{ia_menu:1,design:cur,venue_name:venue.value,headli
 hero_url:(hero&&!hero.startsWith('data:'))?hero:'',custom:{bg:custom.bg,tx:custom.tx,ac:custom.ac,font:custom.font},
 items:items.map(i=>{let o={section:i.section,item:i.item,price:i.price};if(i.description)o.description=i.description;if(i.tags)o.tags=i.tags;if(i.sold_out)o.sold_out=true;if(i.image)o.image=i.image;if(i.show_from)o.show_from=i.show_from;if(i.show_until)o.show_until=i.show_until;return o}),cards:cards}}
 function exportConfig(){let t=JSON.stringify(buildConfig());configOut.value=t;configOut.select();
-configMsg.innerHTML=(t.length>2000?'<div class="warn">⚠ Config is '+t.length+' chars — over the mysigns 2,000-char field limit. Host this menu as CSV/JSON and use the widget Menu feed URL (or a data source) instead; paste only a trimmed config.</div>':'<div class="ok">✓ Config exported ('+t.length+' / 2000 chars). Paste it into the IA Menu widget in mysigns, Save, preview on a test playlist first.'+(hero&&hero.startsWith('data:')?' Note: uploaded hero image is not embedded — set Hero image URL in the widget instead.':'')+'</div>'}
+configMsg.innerHTML=(t.length>2000?'<div class="warn">⚠ Config is '+t.length+' chars — over the mysigns 2,000-char field limit. Host this menu as CSV/JSON and use the widget Menu feed URL (or a data source) instead; paste only a trimmed config.</div>':'<div class="ok">✓ Config exported ('+t.length+' / 2000 chars). Paste it into the IA Menu widget in mysigns, Save, preview on a test playlist first.'+(hero&&hero.startsWith('data:')?' Note: uploaded hero image is not embedded — set Hero image URL in the widget instead.':'')+'</div>')}
 function copyConfig(){if(!configOut.value)exportConfig();navigator.clipboard&&navigator.clipboard.writeText(configOut.value);configOut.select();document.execCommand&&document.execCommand('copy')}
 function loadConfig(){try{let w=JSON.parse(configIn.value);if(w.design&&DEFAULTS[w.design]){cur=w.design;custom={...DEFAULTS[cur],...(w.custom||{})};syncPickers()}
 if(w.venue_name)venue.value=w.venue_name;if(w.headline)headline.value=w.headline;if(w.footer)footer.value=w.footer;
@@ -308,7 +312,7 @@ function render(){if(cardIdx>=cards.length)cardIdx=0;renderSteps();renderTypes()
 document.getElementById('publishSummary').innerHTML=`Ready: <b>${cur.toUpperCase()}</b> design · ${items.length} items · ${cards.length} cards · ${cards.reduce((a,c)=>a+ +c.dwell,0)}s loop (${cards.map(c=>esc(c.name)+' '+c.dwell+'s · '+esc(schedSummary(c))).join(' → ')})`}
 const q=new URLSearchParams(location.search);if(q.get('v')&&DEFAULTS[q.get('v')]){cur=q.get('v');custom={...DEFAULTS[cur],font:custom.font};syncPickers()}
 if(q.get('step'))step=Math.min(3,Math.max(1,+q.get('step')||1));
-[1,2,3].forEach(i=>document.getElementById('page'+i).classList.toggle('hidden',i!==step));
+applyWizard();
 if(q.get('sched'))q.get('sched').split(',').forEach((v,i)=>{if(cards[i]&&SCHED_PRESETS[v]&&v!=='always'){cards[i].sched={mode:v,days:[...SCHED_PRESETS[v].days],start:SCHED_PRESETS[v].start,end:SCHED_PRESETS[v].end}}});
 render();
 if(q.get('src')){let b=document.querySelector('[data-src="'+q.get('src')+'"]');if(b)b.click()}
