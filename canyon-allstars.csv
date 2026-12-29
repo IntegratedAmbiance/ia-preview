@@ -1,0 +1,32 @@
+set,n,song,artist,key,harp,keys,solos_notes
+Set One,1,The Pusher,Steppenwolf,G,C,"Hammond, slow Leslie",Solos: Guitar · Heavy organ
+Set One,2,Santeria,Sublime,Em,A,Piano + organ pad,Solos: Guitar
+Set One,3,Remedy,Black Crowes,C,F,Honky-tonk piano,Solos: Guitar · Keys fills
+Set One,4,Born in Chicago,Butterfield,A,D ★ feature,Piano shuffle,★ Harp feature · Solos: Harp
+Set One,5,One of a Kind,Mike Morgan,E,A,Hammond,Solos: Guitar · Harp
+Set One,6,Mercury Blues,Steve Miller,A,D,Boogie piano,Solos: Guitar · Harp chug
+Set One,7,Make It Wit Chu,QOTSA,E,A,Wurli tremolo,Solos: Guitar · moody groove
+Set One,8,Soul Kitchen,The Doors,A,D,Farfisa organ,★ Heavy organ · Harp fills
+Set One,9,Suzy Q,CCR,E,A,Swamp piano,Solos: Guitar · Harp wah
+Set One,10,Mustang Sally,Wilson Pickett,C,F,Hammond + piano · trumpet stabs,★ Trumpet stabs · Harp fills
+Set One,11,Roadhouse Blues,The Doors,E,A,Honky-tonk piano,Solos: Harp · Guitar · Heavy piano
+Set Two,1,Money for Nothing,Dire Straits,Gm,C,Synth pad + piano stabs,★ Heavy keys / synth · Guitar
+Set Two,2,Pride and Joy,SRV,E,A,Hammond light,★ Guitar feature · Harp trades
+Set Two,3,Hippies and Cowboys,Cody Jinks,D,G,Country piano,Solos: Guitar
+Set Two,4,Green River,CCR,E,A,Piano,Solos: Guitar · Harp
+Set Two,5,Working Man Blues,Merle Haggard,A,D,Honky-tonk piano,Solos: Guitar · Harp country licks
+Set Two,6,Fallin' & Flyin',Jeff Bridges,E,A,Mellow piano,Ballad · soft Guitar / Keys
+Set Two,7,Red House,Hendrix,B,E ★ feature,Hammond slow burn,★ Harp feature · slow-blues Guitar
+Set Two,8,I Drink Alone,Thorogood,E,A,Boogie piano,Solos: Guitar · Harp
+Set Two,9,One Way Out,Allman Brothers,A,D,Hammond,Solos: Twin Guitar · Harp trades · Heavy organ
+Set Three,1,T.N.T.,AC/DC,E,A,Piano stabs / sit out,★ Guitar feature
+Set Three,2,Born on the Bayou,CCR,E,A,Piano + organ pad,Solos: Guitar · Harp swamp
+Set Three,3,Your Party,Ween,Em,A,Smooth 70s piano,Smooth Keys · Guitar
+Set Three,4,Call Me the Breeze,Skynyrd,A,D,Piano ★ feature,★ Piano feature · Guitar trades
+Set Three,5,"Bad, Bad Leroy Brown",Jim Croce,G,C,Honky-tonk piano,Heavy honky-tonk Keys
+Set Three,6,Earache My Eye,Cheech & Chong,B,E,Cheesy Farfisa,Guitar · cheesy organ
+Set Three,7,Hey Joe,Hendrix,E,A,Dark Hammond,Solos: Guitar · Harp moody
+Midnight + Encore,1,🎉 Countdown + Auld Lang Syne,All vocals,—,—,Piano,All vocals · Keys
+Midnight + Encore,2,Piss Up a Rope,Ween,G,C,Country piano,Country Guitar · Keys
+Midnight + Encore,3,Rocky Mountain Way,Joe Walsh,E,A,Piano + organ,★ Guitar / talkbox
+Midnight + Encore,4,War Pigs,Black Sabbath,E,A / sit out,Dark organ pad,★ Heavy organ pad · Guitar finale
