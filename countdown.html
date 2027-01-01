@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>NYE Countdown — Santiam Eagles</title>
+<style>*{box-sizing:border-box}body{margin:0;height:100vh;background:radial-gradient(circle at 50% 30%,#2a1a3a,#0d0f1a 70%);color:#F7F3EA;font-family:Georgia,serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.stars{position:fixed;inset:0;background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 80% 20%,#D4AF37,transparent),radial-gradient(1px 1px at 60% 70%,#fff,transparent),radial-gradient(2px 2px at 40% 80%,#fff,transparent),radial-gradient(1px 1px at 90% 60%,#D4AF37,transparent);opacity:.8}
+h1{font-size:5vw;margin:0;color:#D4AF37;letter-spacing:.05em;text-shadow:0 0 40px #D4AF3788}
+.sub{font-size:2.2vw;margin:.4em 0 0}.band{font-size:3vw;color:#fff;margin-top:.2em}
+#clock{font-size:16vw;font-weight:bold;line-height:1;margin:.1em 0;font-variant-numeric:tabular-nums;text-shadow:0 0 60px #B3232A}
+.label{font-size:2vw;letter-spacing:.4em;text-transform:uppercase;color:#D4AF37}
+.foot{font-size:1.8vw;margin-top:.6em;opacity:.9}
+</style></head><body><div class=stars></div>
+<div class=label>New Year's Eve</div><h1>Santiam Eagles #3384</h1>
+<div class=band>🎸 Canyon Allstars 🎺</div>
+<div id=clock>--:--</div><div class=label id=lab>Until Midnight</div>
+<div class=foot>Sets 9:00 · 10:20 · 11:25 &nbsp;|&nbsp; Countdown 11:55 &nbsp;|&nbsp; Happy New Year 2027!</div>
+<script>
+function tick(){const now=new Date();const mid=new Date(now);mid.setHours(24,0,0,0);let s=Math.max(0,Math.floor((mid-now)/1000));
+if(s===0){document.getElementById('clock').textContent='2027!';document.getElementById('lab').textContent='Happy New Year';return}
+const h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;
+document.getElementById('clock').textContent=h>0?h+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0'):m+':'+String(sec).padStart(2,'0');}
+tick();setInterval(tick,250);
+</script></body></html>
