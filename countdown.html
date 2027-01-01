@@ -1,20 +1,105 @@
-<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>NYE Countdown — Santiam Eagles</title>
-<style>*{box-sizing:border-box}body{margin:0;height:100vh;background:radial-gradient(circle at 50% 30%,#2a1a3a,#0d0f1a 70%);color:#F7F3EA;font-family:Georgia,serif;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden}
-.stars{position:fixed;inset:0;background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 80% 20%,#D4AF37,transparent),radial-gradient(1px 1px at 60% 70%,#fff,transparent),radial-gradient(2px 2px at 40% 80%,#fff,transparent),radial-gradient(1px 1px at 90% 60%,#D4AF37,transparent);opacity:.8}
-h1{font-size:5vw;margin:0;color:#D4AF37;letter-spacing:.05em;text-shadow:0 0 40px #D4AF3788}
-.sub{font-size:2.2vw;margin:.4em 0 0}.band{font-size:3vw;color:#fff;margin-top:.2em}
-#clock{font-size:16vw;font-weight:bold;line-height:1;margin:.1em 0;font-variant-numeric:tabular-nums;text-shadow:0 0 60px #B3232A}
-.label{font-size:2vw;letter-spacing:.4em;text-transform:uppercase;color:#D4AF37}
-.foot{font-size:1.8vw;margin-top:.6em;opacity:.9}
-</style></head><body><div class=stars></div>
-<div class=label>New Year's Eve</div><h1>Santiam Eagles #3384</h1>
-<div class=band>🎸 Canyon Allstars 🎺</div>
-<div id=clock>--:--</div><div class=label id=lab>Until Midnight</div>
-<div class=foot>Sets 9:00 · 10:20 · 11:25 &nbsp;|&nbsp; Countdown 11:55 &nbsp;|&nbsp; Happy New Year 2027!</div>
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NYE Countdown — Santiam Eagles #3384</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#070812;color:#F7F3EA;font-family:Georgia,'Times New Roman',serif}
+#bg,#fx{position:fixed;inset:0;width:100%;height:100%}
+#fx{pointer-events:none}
+.vignette{position:fixed;inset:0;background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.55) 100%);pointer-events:none}
+main{position:relative;z-index:2;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2vh 3vw}
+.panel{background:rgba(7,8,18,.42);border:1px solid rgba(212,175,55,.35);border-radius:28px;padding:2.2vh 4vw 2.6vh;backdrop-filter:blur(3px);box-shadow:0 0 80px rgba(0,0,0,.45)}
+.label{font-size:2vw;letter-spacing:.45em;text-transform:uppercase;color:#D4AF37;text-shadow:0 2px 18px #000}
+h1{font-size:5.2vw;margin:.05em 0 0;color:#F7F3EA;letter-spacing:.03em;text-shadow:0 0 42px rgba(212,175,55,.75),0 3px 18px #000}
+.band{font-size:2.8vw;margin-top:.15em;text-shadow:0 2px 16px #000}
+#clock{font-size:17vw;font-weight:bold;line-height:.95;margin:.04em 0 0;font-variant-numeric:tabular-nums;letter-spacing:.01em;color:#fff;text-shadow:0 0 18px #fff,0 0 55px rgba(212,175,55,.95),0 0 110px rgba(179,35,42,.9)}
+#lab{font-size:2.1vw}
+.foot{font-size:1.9vw;margin-top:1.1vh;text-shadow:0 2px 14px #000}
+.scene{position:fixed;right:22px;bottom:16px;z-index:3;font:600 13px system-ui;letter-spacing:.18em;text-transform:uppercase;color:rgba(247,243,234,.65)}
+@media(max-aspect-ratio:1/1){h1{font-size:9vw}.band{font-size:5vw}#clock{font-size:22vw}.label,#lab{font-size:3.6vw}.foot{font-size:3.4vw}}
+</style></head><body>
+<canvas id="bg"></canvas><div class="vignette"></div><canvas id="fx"></canvas>
+<main><div class="panel">
+<div class="label">New Year's Eve</div>
+<h1>Santiam Eagles #3384</h1>
+<div class="band">🎸 Canyon Allstars 🎺</div>
+<div id="clock">--:--:--</div>
+<div class="label" id="lab">Until Midnight</div>
+<div class="foot">Sets 9:00 · 10:20 · 11:25 &nbsp;|&nbsp; Countdown 11:55 &nbsp;|&nbsp; Happy New Year 2027!</div>
+</div></main>
+<div class="scene" id="sceneName"></div>
 <script>
-function tick(){const now=new Date();const mid=new Date(now);mid.setHours(24,0,0,0);let s=Math.max(0,Math.floor((mid-now)/1000));
-if(s===0){document.getElementById('clock').textContent='2027!';document.getElementById('lab').textContent='Happy New Year';return}
-const h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;
-document.getElementById('clock').textContent=h>0?h+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0'):m+':'+String(sec).padStart(2,'0');}
-tick();setInterval(tick,250);
+const bg=document.getElementById('bg'),bx=bg.getContext('2d'),fx=document.getElementById('fx'),fxc=fx.getContext('2d');
+let W,H;function resize(){W=bg.width=fx.width=innerWidth*devicePixelRatio;H=bg.height=fx.height=innerHeight*devicePixelRatio}resize();addEventListener('resize',resize);
+const R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
+const GOLD=['#D4AF37','#F7F3EA','#B3232A','#7dd3fc','#c084fc','#fda4af','#fde68a'];
+// ---- rotating procedural scenes (no external images) ----
+const scenes=[
+ {name:'Fireworks Sky', sky:['#0b1030','#1c0f2e','#070812'], kind:'burst'},
+ {name:'Golden Confetti', sky:['#17102a','#2a1230','#0d0f1a'], kind:'confetti'},
+ {name:'Champagne Bubbles', sky:['#10182e','#132238','#070812'], kind:'bubbles'},
+ {name:'Midnight City', sky:['#0a1230','#241239','#070812'], kind:'city'},
+ {name:'Starlight', sky:['#050818','#101a3a','#070812'], kind:'stars'},
+];
+let sceneIdx=0,sceneStart=performance.now();const SCENE_MS=12000;
+// persistent particle pools
+let stars=Array.from({length:220},()=>({x:Math.random(),y:Math.random()*.85,r:R(.6,2.2),p:R(0,6.28)}));
+let confetti=Array.from({length:170},()=>({x:Math.random(),y:Math.random(),w:R(5,13),h:R(3,7),a:R(0,6.28),v:R(.0006,.0022),sw:R(0,6.28),c:pick(GOLD)}));
+let bubbles=Array.from({length:130},()=>({x:Math.random(),y:Math.random(),r:R(2,17),v:R(.0005,.0024),sw:R(0,6.28)}));
+let buildings=Array.from({length:26},(_,i)=>({x:i/26,w:R(.025,.05),h:R(.12,.34),win:Array.from({length:26},()=>Math.random()<.55)}));
+let rockets=[],sparks=[];
+function launch(big){rockets.push({x:R(.08,.92)*W,y:H,vy:-R(.011,.016)*H*(big?1.15:1),targetY:R(.12,.42)*H,c:pick(GOLD),big:!!big})}
+function explode(x,y,c,big){const n=big?150:80;for(let i=0;i<n;i++){const a=R(0,6.283),sp=R(.0015,big?.0085:.006)*W;sparks.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,decay:R(.006,.014),c:Math.random()<.75?c:pick(GOLD),r:R(1.4,3.4)*devicePixelRatio})}}
+function drawSky(s,t,alpha){const g=bx.createLinearGradient(0,0,0,H);g.addColorStop(0,s.sky[0]);g.addColorStop(.55,s.sky[1]);g.addColorStop(1,s.sky[2]);bx.globalAlpha=alpha;bx.fillStyle=g;bx.fillRect(0,0,W,H);bx.globalAlpha=1}
+function drawScene(s,t,alpha){
+ drawSky(s,t,alpha);bx.save();bx.globalAlpha=alpha;
+ // moon
+ bx.beginPath();bx.arc(W*.86,H*.15,Math.min(W,H)*.045,0,6.283);bx.fillStyle='#F7F3EA';bx.shadowColor='#F7F3EA';bx.shadowBlur=45;bx.fill();bx.shadowBlur=0;
+ for(const st of stars){bx.globalAlpha=alpha*(.35+.65*Math.abs(Math.sin(t/900+st.p)));bx.beginPath();bx.arc(st.x*W,st.y*H,st.r*devicePixelRatio,0,6.283);bx.fillStyle='#fff';bx.fill()}
+ bx.globalAlpha=alpha;
+ if(s.kind==='confetti')for(const c of confetti){c.y+=c.v;c.a+=.02;if(c.y>1.02){c.y=-.02;c.x=Math.random()}bx.save();bx.translate((c.x+Math.sin(t/700+c.sw)*.012)*W,c.y*H);bx.rotate(c.a);bx.fillStyle=c.c;bx.fillRect(-c.w/2*devicePixelRatio,-c.h/2*devicePixelRatio,c.w*devicePixelRatio,c.h*devicePixelRatio);bx.restore()}
+ if(s.kind==='bubbles')for(const b of bubbles){b.y-=b.v;if(b.y<-.03){b.y=1.03;b.x=Math.random()}bx.beginPath();bx.arc((b.x+Math.sin(t/600+b.sw)*.008)*W,b.y*H,b.r*devicePixelRatio,0,6.283);bx.strokeStyle='rgba(253,230,138,.75)';bx.lineWidth=1.4*devicePixelRatio;bx.stroke();bx.beginPath();bx.arc((b.x+Math.sin(t/600+b.sw)*.008)*W-b.r*.35*devicePixelRatio,b.y*H-b.r*.35*devicePixelRatio,b.r*.22*devicePixelRatio,0,6.283);bx.fillStyle='rgba(255,255,255,.8)';bx.fill()}
+ if(s.kind==='city'||s.kind==='burst'){for(const b of buildings){const bw=b.w*W,bh=b.h*H,x=b.x*W,y=H-bh;bx.fillStyle='rgba(5,7,18,.92)';bx.fillRect(x,y,bw,bh);bx.fillStyle='rgba(253,230,138,.9)';b.win.forEach((on,i)=>{if(on)bx.fillRect(x+4*devicePixelRatio+(i%4)*bw/4.4,y+8*devicePixelRatio+Math.floor(i/4)*bh/7,3.4*devicePixelRatio,4.5*devicePixelRatio)})}}
+ bx.restore();
+}
+let lastLaunch=0,celebrating=false,celebrateUntil=0;
+function frame(t){
+ const elapsed=t-sceneStart;
+ if(elapsed>SCENE_MS){sceneIdx=(sceneIdx+1)%scenes.length;sceneStart=t}
+ const cur=scenes[sceneIdx],next=scenes[(sceneIdx+1)%scenes.length];
+ const fade=Math.max(0,(elapsed-(SCENE_MS-1800))/1800);
+ drawScene(cur,t,1);if(fade>0)drawScene(next,t,Math.min(1,fade));
+ document.getElementById('sceneName').textContent=(fade>.5?next:cur).name;
+ // ambient small fireworks in burst scene; barrage at midnight
+ const interval=celebrating?260:(cur.kind==='burst'?1500:999999);
+ if(t-lastLaunch>interval){launch(celebrating);if(celebrating&&Math.random()<.6)launch(true);lastLaunch=t}
+ fxc.clearRect(0,0,W,H);
+ rockets=rockets.filter(r=>{r.y+=r.vy;fxc.beginPath();fxc.arc(r.x,r.y,3*devicePixelRatio,0,6.283);fxc.fillStyle=r.c;fxc.shadowColor=r.c;fxc.shadowBlur=18;fxc.fill();fxc.shadowBlur=0;if(r.y<=r.targetY){explode(r.x,r.y,r.c,r.big);return false}return true});
+ sparks=sparks.filter(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=H*.000035;p.vx*=.985;p.vy*=.992;p.life-=p.decay;if(p.life<=0)return false;fxc.globalAlpha=Math.max(0,p.life);fxc.beginPath();fxc.arc(p.x,p.y,p.r,0,6.283);fxc.fillStyle=p.c;fxc.shadowColor=p.c;fxc.shadowBlur=14;fxc.fill();return true});
+ fxc.globalAlpha=1;fxc.shadowBlur=0;
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+// ---- countdown ----
+const params=new URLSearchParams(location.search);
+const testIn=params.has('in')?parseFloat(params.get('in')):null; // ?in=10 test
+const startReal=Date.now();
+let fired=false;
+function tick(){
+ let s;
+ if(params.has('midnight'))s=0;
+ else if(testIn!==null)s=Math.max(0,testIn-(Date.now()-startReal)/1000);
+ else{const now=new Date(),mid=new Date(now);mid.setHours(24,0,0,0);s=Math.max(0,(mid-now)/1000)}
+ const clock=document.getElementById('clock'),lab=document.getElementById('lab');
+ if(s<=0){
+   clock.textContent='2027!';lab.textContent='🎉 Happy New Year 🎉';
+   if(!fired){fired=true;celebrating=true;celebrateUntil=Date.now()+10*60*1000;for(let i=0;i<7;i++)setTimeout(()=>launch(true),i*220)}
+   if(Date.now()>celebrateUntil)celebrating=false;
+   return;
+ }
+ const total=Math.ceil(s),h=Math.floor(total/3600),m=Math.floor(total%3600/60),sec=total%60;
+ clock.textContent=h+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+ lab.textContent=total<=60?'Seconds to Midnight!':'Until Midnight';
+ clock.style.transform=total<=10?'scale('+(1+0.04*Math.sin(Date.now()/120))+')':'';
+}
+tick();setInterval(tick,200);
 </script></body></html>
