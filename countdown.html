@@ -88,12 +88,12 @@ function tick(){
  let s;
  if(params.has('midnight'))s=0;
  else if(testIn!==null)s=Math.max(0,testIn-(Date.now()-startReal)/1000);
- else{const now=new Date(),mid=new Date(now);mid.setHours(24,0,0,0);s=Math.max(0,(mid-now)/1000)}
+ else{const now=new Date(),target=new Date(2027,0,1,0,0,0,0);s=Math.max(0,(target-now)/1000)} // fixed Jan 1 2027 local midnight — never rolls to next day
  const clock=document.getElementById('clock'),lab=document.getElementById('lab');
  if(s<=0){
    clock.textContent='2027!';lab.textContent='🎉 Happy New Year 🎉';
-   if(!fired){fired=true;celebrating=true;celebrateUntil=Date.now()+10*60*1000;for(let i=0;i<7;i++)setTimeout(()=>launch(true),i*220)}
-   if(Date.now()>celebrateUntil)celebrating=false;
+   if(!fired){fired=true;celebrating=true;for(let i=0;i<7;i++)setTimeout(()=>launch(true),i*220)}
+   celebrating=true; // freeze celebration indefinitely after midnight
    return;
  }
  const total=Math.ceil(s),h=Math.floor(total/3600),m=Math.floor(total%3600/60),sec=total%60;
